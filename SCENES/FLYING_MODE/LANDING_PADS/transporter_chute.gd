@@ -11,7 +11,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if (GameUtils.is_player(body) and disable_collision_check == false):
 		var player = $"../Player"
 		var facing = Globals.stats.player.facing
-		print('is player? ', player)
 		player.clear_movement()
 		Globals.set_camera_lock(true)
 		get_tree().paused = true

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cigr8acvfbuoo" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pad_health.tscn" id="3_4dip7"]
 [ext_resource type="PackedScene" uid="uid://dvo2mou7rxxwg" path="res://SCENES/FLYING_MODE/LANDING_PADS/transporter_chute.tscn" id="4_p7ys5"]
 [ext_resource type="PackedScene" uid="uid://c6w2e2y2vosln" path="res://SCENES/FLYING_MODE/OBJECTS/asteroid_spawner.tscn" id="5_iodey"]
+[ext_resource type="PackedScene" uid="uid://hwujh2khjutk" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pad_outpost.tscn" id="7_4wp2s"]
 
 [node name="Area" type="Node2D" unique_id=1046425701 groups=["area"]]
 script = ExtResource("1_f0n18")
@@ -42,3 +43,7 @@ position = Vector2(100, 120)
 
 [node name="LandingPadHealth" parent="." unique_id=2017980337 instance=ExtResource("3_4dip7")]
 position = Vector2(739, 441)
+
+[node name="LandingPadOutpost" parent="." unique_id=417959632 instance=ExtResource("7_4wp2s")]
+position = Vector2(336, 216)
+next_area_id = "area_outpost_a"

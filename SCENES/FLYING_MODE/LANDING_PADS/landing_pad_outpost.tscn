@@ -1,0 +1,628 @@
+[gd_scene format=3 uid="uid://hwujh2khjutk"]
+
+[ext_resource type="Texture2D" uid="uid://dggvlwow517iu" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pads.png" id="1_wn2pq"]
+[ext_resource type="Script" uid="uid://bo8dl7p84ytfs" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pad_outpost.gd" id="1_yw3oq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_po4fg"]
+size = Vector2(62, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn2pq"]
+size = Vector2(44, 3)
+
+[sub_resource type="Animation" id="Animation_7740u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spot:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BUBBLE_MASK/Bubble_R:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BUBBLE_MASK/Bubble_L:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BUBBLE_MASK/Bubble_R:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.3089969]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BUBBLE_MASK/Bubble_L:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.3089969]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bubble_Back_Left_Mask:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-30, -38)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Bubble_Back_Left_Mask/Bubble_Back_L:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-15, 22)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Bubble_Back_Right_Mask:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -38)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Bubble_Back_Right_Mask/Bubble_Back_R:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 22)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Bubble_Back_Left_Mask/Bubble_Back_L:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Bubble_Back_Right_Mask/Bubble_Back_R:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843)]
+}
+
+[sub_resource type="Animation" id="Animation_17fgt"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spot:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.5882353)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BUBBLE_MASK/Bubble_L:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [-1.3089969, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BUBBLE_MASK/Bubble_L:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0.5882353)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BUBBLE_MASK/Bubble_R:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [1.3089969, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BUBBLE_MASK/Bubble_R:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0.5882353)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bubble_Back_Left_Mask:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-30, -38), Vector2(0, -38)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Bubble_Back_Left_Mask/Bubble_Back_L:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-15, 22), Vector2(16, 22)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Bubble_Back_Right_Mask:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-38, -38), Vector2(-68, -38)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Bubble_Back_Right_Mask/Bubble_Back_R:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(83, 22), Vector2(52, 22)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Bubble_Back_Left_Mask/Bubble_Back_L:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.13333334, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Bubble_Back_Right_Mask/Bubble_Back_R:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.13333334, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yw3oq"]
+resource_name = "init"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BUBBLE_MASK/Bubble_L:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.3089969]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BUBBLE_MASK/Bubble_L:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BUBBLE_MASK/Bubble_R:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.3089969]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BUBBLE_MASK/Bubble_R:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Spot:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bubble_Back_Left_Mask/Bubble_Back_L:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Bubble_Back_Right_Mask/Bubble_Back_R:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Bubble_Back_Left_Mask:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-30, -38)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Bubble_Back_Left_Mask/Bubble_Back_L:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-15, 22)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Bubble_Back_Right_Mask:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-38, -38)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Bubble_Back_Right_Mask/Bubble_Back_R:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(83, 22)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7740u"]
+_data = {
+&"RESET": SubResource("Animation_7740u"),
+&"close": SubResource("Animation_17fgt"),
+&"init": SubResource("Animation_yw3oq")
+}
+
+[node name="LandingPadOutpost" type="StaticBody2D" unique_id=417959632]
+collision_mask = 2
+script = ExtResource("1_yw3oq")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1829301871]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_po4fg")
+
+[node name="AreaProcessTrigger" type="Area2D" parent="." unique_id=1317346387]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaProcessTrigger" unique_id=692286777]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_wn2pq")
+
+[node name="Bubble_Back_Left_Mask" type="ColorRect" parent="." unique_id=1298462231]
+clip_contents = true
+offset_left = -30.0
+offset_top = -38.0
+offset_right = 35.0
+offset_bottom = 1.0
+color = Color(1, 1, 1, 0)
+
+[node name="Bubble_Back_L" type="Sprite2D" parent="Bubble_Back_Left_Mask" unique_id=314659250]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(-15, 22)
+rotation = 3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("1_wn2pq")
+hframes = 4
+vframes = 4
+frame = 4
+
+[node name="Bubble_Back_Right_Mask" type="ColorRect" parent="." unique_id=1877554731]
+clip_contents = true
+offset_top = -38.0
+offset_right = 68.0
+offset_bottom = 1.0
+color = Color(1, 1, 1, 0)
+
+[node name="Bubble_Back_R" type="Sprite2D" parent="Bubble_Back_Right_Mask" unique_id=1258646128]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(16, 22)
+rotation = 3.1415925
+scale = Vector2(-1, -1)
+texture = ExtResource("1_wn2pq")
+hframes = 4
+vframes = 4
+frame = 4
+
+[node name="BUBBLE_MASK" type="ColorRect" parent="." unique_id=1625230771]
+clip_contents = true
+offset_left = -34.0
+offset_top = -38.0
+offset_right = 34.0
+color = Color(1, 1, 1, 0)
+
+[node name="Bubble_L" type="Node2D" parent="BUBBLE_MASK" unique_id=1714787969]
+position = Vector2(34, 38)
+rotation = -1.3089969
+
+[node name="Sprite" type="Sprite2D" parent="BUBBLE_MASK/Bubble_L" unique_id=842776679]
+position = Vector2(-16, -16)
+texture = ExtResource("1_wn2pq")
+hframes = 4
+vframes = 4
+frame = 4
+
+[node name="Bubble_R" type="Node2D" parent="BUBBLE_MASK" unique_id=1542469065]
+position = Vector2(34, 38)
+rotation = 1.3089969
+
+[node name="Sprite" type="Sprite2D" parent="BUBBLE_MASK/Bubble_R" unique_id=1036226195]
+position = Vector2(16, -16)
+rotation = 3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("1_wn2pq")
+hframes = 4
+vframes = 4
+frame = 4
+
+[node name="Skyline" type="Sprite2D" parent="." unique_id=754297884]
+modulate = Color(1, 1, 1, 0.78431374)
+position = Vector2(-16, -4)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 32
+
+[node name="Skyline2" type="Sprite2D" parent="Skyline" unique_id=339605410]
+modulate = Color(1, 1, 1, 0.78431374)
+position = Vector2(23, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 32
+
+[node name="Skyline_3" type="Sprite2D" parent="Skyline" unique_id=1834186259]
+position = Vector2(8, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 33
+
+[node name="Skyline_4" type="Sprite2D" parent="Skyline" unique_id=577606523]
+position = Vector2(16, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 34
+
+[node name="Skyline_5" type="Sprite2D" parent="Skyline" unique_id=1747345532]
+position = Vector2(23, -6)
+rotation = 3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 35
+
+[node name="Skyline_2" type="Sprite2D" parent="Skyline" unique_id=2105556401]
+position = Vector2(31, 0)
+rotation = 3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 33
+
+[node name="Spot" type="Sprite2D" parent="." unique_id=842900463]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-12, -18)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 36
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1744744167]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_7740u")
+autoplay = &"init"
+
+[node name="PLATFORM" type="Sprite2D" parent="." unique_id=884173101]
+position = Vector2(-28, 4)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 19
+
+[node name="Sprite2D2" type="Sprite2D" parent="PLATFORM" unique_id=1932876432]
+position = Vector2(8, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 20
+
+[node name="Sprite2D3" type="Sprite2D" parent="PLATFORM" unique_id=523872322]
+position = Vector2(16, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 20
+
+[node name="Sprite2D5" type="Sprite2D" parent="PLATFORM" unique_id=1380652900]
+position = Vector2(24, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 20
+
+[node name="Sprite2D6" type="Sprite2D" parent="PLATFORM" unique_id=2065018050]
+position = Vector2(32, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 20
+
+[node name="Sprite2D7" type="Sprite2D" parent="PLATFORM" unique_id=724743340]
+position = Vector2(40, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 20
+
+[node name="Sprite2D8" type="Sprite2D" parent="PLATFORM" unique_id=1840501639]
+position = Vector2(48, 0)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 20
+
+[node name="Sprite2D4" type="Sprite2D" parent="PLATFORM" unique_id=1514427631]
+position = Vector2(56, 0)
+rotation = 3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 19
+
+[connection signal="body_entered" from="AreaProcessTrigger" to="." method="_on_area_process_trigger_body_entered"]
+[connection signal="body_exited" from="AreaProcessTrigger" to="." method="_on_area_process_trigger_body_exited"]
