@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dggvlwow517iu" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pads.png" id="1_wn2pq"]
 [ext_resource type="Script" uid="uid://bo8dl7p84ytfs" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pad_outpost.gd" id="1_yw3oq"]
+[ext_resource type="Texture2D" uid="uid://lw1jtjc438en" path="res://SCENES/FLYING_MODE/PLAYER/light_64.png" id="3_7740u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_po4fg"]
 size = Vector2(62, 8)
@@ -623,6 +624,11 @@ texture = ExtResource("1_wn2pq")
 hframes = 16
 vframes = 16
 frame = 19
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1429287758]
+color = Color(1, 1, 1, 0.5019608)
+texture = ExtResource("3_7740u")
+texture_scale = 2.0
 
 [connection signal="body_entered" from="AreaProcessTrigger" to="." method="_on_area_process_trigger_body_entered"]
 [connection signal="body_exited" from="AreaProcessTrigger" to="." method="_on_area_process_trigger_body_exited"]

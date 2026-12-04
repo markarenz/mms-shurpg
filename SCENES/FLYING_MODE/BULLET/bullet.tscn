@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://3inholdgtygt" path="res://SCENES/FLYING_MODE/PLAYER/sprites_player.png" id="1_egxbq"]
 [ext_resource type="Script" uid="uid://bdjxcpmll2txk" path="res://SCENES/FLYING_MODE/BULLET/bullet.gd" id="1_nhdtd"]
+[ext_resource type="Material" uid="uid://cbb4sc8sxei40" path="res://material_unshaded.tres" id="2_thenr"]
 
 [sub_resource type="Gradient" id="Gradient_nhdtd"]
 offsets = PackedFloat32Array(0.22781065, 0.60946745, 0.964497)
@@ -89,6 +90,7 @@ collision_mask = 9
 script = ExtResource("1_nhdtd")
 
 [node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=25415647]
+material = ExtResource("2_thenr")
 position = Vector2(0, 0.5)
 emitting = false
 amount = 20
@@ -102,6 +104,7 @@ initial_velocity_max = 80.0
 color_ramp = SubResource("Gradient_nhdtd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1740534116]
+material = ExtResource("2_thenr")
 sprite_frames = SubResource("SpriteFrames_yvle0")
 autoplay = "default"
 frame_progress = 0.30558854

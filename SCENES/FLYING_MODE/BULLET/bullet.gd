@@ -9,6 +9,12 @@ var splash_scene = preload("res://SCENES/FX/SPLASH/splash.tscn")
 func _physics_process(delta: float) -> void:
 	position += transform.x * speed * delta
 
+func _on_body_entered(body: Node2D) -> void:
+	hit()
+
+func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	hit()
+
 func hit():
 	var splash = splash_scene.instantiate()
 	get_tree().current_scene.add_child(splash)

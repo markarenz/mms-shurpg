@@ -7,7 +7,7 @@ const Z_INDEX = {
 	"PLAYER": 2,
 	"BULLET": 3,
 	"OVER_PLAYER": 5,
-	"ENEMIES": 10
+	"ENEMIES": 1
 }
 
 static func is_player(body: Node2D) -> bool:

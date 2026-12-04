@@ -6,6 +6,7 @@ const xp_value = 1
 
 func _ready() -> void:
 	damage = 0.5
+	z_index = GameUtils.Z_INDEX.ENEMIES
 
 func hit(_spawn_children: bool) -> void:
 	show_splash()

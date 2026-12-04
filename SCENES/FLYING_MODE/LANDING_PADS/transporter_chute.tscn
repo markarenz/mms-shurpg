@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cj8af28rxrpfu" path="res://SCENES/FLYING_MODE/LANDING_PADS/transporter_chute.gd" id="1_564rg"]
 [ext_resource type="Texture2D" uid="uid://dggvlwow517iu" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pads.png" id="2_f135y"]
 [ext_resource type="PackedScene" uid="uid://d4i56tt0uq0qo" path="res://SCENES/UTILS/waker.tscn" id="3_vxslh"]
+[ext_resource type="Texture2D" uid="uid://lw1jtjc438en" path="res://SCENES/FLYING_MODE/PLAYER/light_64.png" id="4_dkbrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yvle0"]
 size = Vector2(16, 16)
@@ -56,6 +57,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PointLight2D:enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_n05hb"]
@@ -331,6 +344,18 @@ tracks/10/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0.2509804), Color(1, 1, 1, 0.2509804), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.2509804)]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("PointLight2D:enabled")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_0rijw"]
 resource_name = "init"
@@ -358,6 +383,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PointLight2D:enabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0rijw"]
@@ -417,7 +454,6 @@ vframes = 8
 frame = 3
 
 [node name="Stripe_3" type="Sprite2D" parent="." unique_id=946420630]
-modulate = Color(1, 1, 1, 0.25098038)
 position = Vector2(16, 0)
 texture = ExtResource("2_f135y")
 hframes = 8
@@ -425,7 +461,7 @@ vframes = 8
 frame = 3
 
 [node name="Stripe_4" type="Sprite2D" parent="." unique_id=1745213548]
-modulate = Color(1, 1, 1, 0.71319264)
+modulate = Color(1, 1, 1, 0.25098038)
 position = Vector2(32, 0)
 texture = ExtResource("2_f135y")
 hframes = 8
@@ -433,7 +469,7 @@ vframes = 8
 frame = 3
 
 [node name="Stripe_5" type="Sprite2D" parent="." unique_id=680895137]
-modulate = Color(1, 1, 1, 0.52763677)
+modulate = Color(1, 1, 1, 0.25098038)
 position = Vector2(48, 0)
 texture = ExtResource("2_f135y")
 hframes = 8
@@ -441,7 +477,6 @@ vframes = 8
 frame = 3
 
 [node name="Stripe_6" type="Sprite2D" parent="." unique_id=1075037131]
-modulate = Color(1, 1, 1, 0.25098038)
 position = Vector2(64, 0)
 texture = ExtResource("2_f135y")
 hframes = 8
@@ -449,7 +484,7 @@ vframes = 8
 frame = 3
 
 [node name="Stripe_7" type="Sprite2D" parent="." unique_id=327373660]
-modulate = Color(1, 1, 1, 0.71319264)
+modulate = Color(1, 1, 1, 0.25098038)
 position = Vector2(80, 0)
 texture = ExtResource("2_f135y")
 hframes = 8
@@ -457,7 +492,7 @@ vframes = 8
 frame = 3
 
 [node name="Stripe_8" type="Sprite2D" parent="." unique_id=1850491127]
-modulate = Color(1, 1, 1, 0.5290835)
+modulate = Color(1, 1, 1, 0.25098038)
 position = Vector2(96, 0)
 texture = ExtResource("2_f135y")
 hframes = 8
@@ -465,7 +500,6 @@ vframes = 8
 frame = 3
 
 [node name="Stripe_9" type="Sprite2D" parent="." unique_id=1030294891]
-modulate = Color(1, 1, 1, 0.25098038)
 position = Vector2(112, 0)
 texture = ExtResource("2_f135y")
 hframes = 8
@@ -510,6 +544,12 @@ offset_top = -8.0
 offset_right = 471.0
 offset_bottom = 8.0
 color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=594760147]
+position = Vector2(-34, -1)
+energy = 0.6722646
+texture = ExtResource("4_dkbrm")
+texture_scale = 2.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Waker" to="." method="_on_waker_body_entered"]

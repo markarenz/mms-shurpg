@@ -16,6 +16,9 @@ var stats = {
 		"flags": {},
 		"inventory": {},
 	},
+	"ship": {
+		"light_level": 4,
+	}
 }
 
 signal camera_lock_changed()
@@ -24,6 +27,7 @@ signal area_changed()
 signal player_health_updated(new_health: float)
 signal player_death()
 signal xp_updated()
+signal ship_light_changed()
 
 func set_camera_lock(val: bool) -> void:
 	camera_lock = val
@@ -52,6 +56,10 @@ func change_area(next_area_id: String) -> void:
 
 func area_change_transition_complete() -> void:
 	area_changed.emit()
+
+func change_player_light(value: int) -> void:
+	stats.ship.light = value
+	ship_light_changed.emit()
 
 #func clearInputs() -> void:
 	#for action in InputMap.get_actions():

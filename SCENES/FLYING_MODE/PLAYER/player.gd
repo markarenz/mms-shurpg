@@ -25,7 +25,9 @@ func _ready() -> void:
 	z_index = GameUtils.Z_INDEX.PLAYER
 	Globals.init_player()
 	Globals.player_death.connect(_on_player_death)
+	Globals.ship_light_changed.connect(_on_player_light_change)
 	playerGroup.scale.x = Globals.stats.player.facing
+	_on_player_light_change()
 
 
 func _physics_process(delta: float) -> void:
@@ -101,3 +103,9 @@ func _on_player_death():
 	get_tree().current_scene.add_child(splash)
 	splash.global_transform = global_transform
 	modulate.a = 0
+
+func _on_player_light_change():
+	var light_level = Globals.stats.ship.light_level
+	var light = $PointLight2D
+	if (light):
+		light.texture_scale = light_level * 1.5

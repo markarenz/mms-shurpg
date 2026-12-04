@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://c3n86iwxf2nu4" path="res://SCENES/FLYING_MODE/PLAYER/player.gd" id="1_jp7ms"]
 [ext_resource type="Texture2D" uid="uid://3inholdgtygt" path="res://SCENES/FLYING_MODE/PLAYER/sprites_player.png" id="2_b63ls"]
 [ext_resource type="PackedScene" uid="uid://bbqhn8smlvrb" path="res://SCENES/FLYING_MODE/PLAYER/hurt.tscn" id="2_clw41"]
+[ext_resource type="Texture2D" uid="uid://lw1jtjc438en" path="res://SCENES/FLYING_MODE/PLAYER/light_64.png" id="4_5h6nt"]
+[ext_resource type="Material" uid="uid://cbb4sc8sxei40" path="res://material_unshaded.tres" id="5_xyp8d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yvle0"]
-size = Vector2(12, 3)
+size = Vector2(12, 6)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jp7ms"]
 atlas = ExtResource("2_b63ls")
@@ -41,6 +43,13 @@ collision_layer = 2
 collision_mask = 25
 script = ExtResource("1_jp7ms")
 
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=330734500]
+range_z_max = 2
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = ExtResource("4_5h6nt")
+texture_scale = 5.0
+
 [node name="Hurt" parent="." unique_id=894472403 instance=ExtResource("2_clw41")]
 collision_layer = 2
 collision_mask = 24
@@ -48,17 +57,18 @@ collision_mask = 24
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=360700799]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=736044763]
-position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_yvle0")
 
 [node name="PlayerGroup" type="Node2D" parent="." unique_id=1311740345]
 
 [node name="EngineSprite" type="AnimatedSprite2D" parent="PlayerGroup" unique_id=835065059]
+material = ExtResource("5_xyp8d")
 position = Vector2(-6, 0)
 sprite_frames = SubResource("SpriteFrames_yvle0")
 frame_progress = 0.61734223
 
 [node name="PlayerSprite" type="Sprite2D" parent="PlayerGroup" unique_id=171651865]
+material = ExtResource("5_xyp8d")
 texture = ExtResource("2_b63ls")
 hframes = 8
 vframes = 16
