@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cfs6wt73thxn2"]
+
+[ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialog.gd" id="1_7mi2d"]
+
+[node name="UiDialog" type="Control" unique_id=1850727080]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_7mi2d")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1004779553]
+layout_mode = 0
+offset_left = -170.0
+offset_top = -96.0
+offset_right = 170.0
+offset_bottom = 96.0
+color = Color(0.3180198, 0.31801978, 0.31801975, 1)
+
+[node name="Label" type="Label" parent="." unique_id=330166491]
+layout_mode = 0
+offset_left = -158.0
+offset_top = -85.0
+offset_right = -51.0
+offset_bottom = -62.0
+text = "DIALOG TEMP"
+
+[node name="CloseButton" type="Button" parent="." unique_id=1443010667]
+process_mode = 3
+layout_mode = 0
+offset_left = 137.0
+offset_top = -90.0
+offset_right = 166.0
+offset_bottom = -59.0
+action_mode = 0
+text = "X"
+
+[connection signal="button_down" from="CloseButton" to="." method="_on_close_button_button_down"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

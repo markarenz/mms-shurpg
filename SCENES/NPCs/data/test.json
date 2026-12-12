@@ -1,0 +1,42 @@
+{
+	"id": "test",
+	"portrait": {
+		"head": {
+			"type": 1,
+			"color": "skin-light"
+		},
+		"brows": {
+			"type": 1,
+			"color": "hair-brown",
+			"flip_h": false
+		},
+		"nose": {
+			"type": 1
+		},
+		"hair": {
+			"type": 1,
+			"color": "hair-brown"
+		},
+		"eyes": {
+			"type": 1,
+			"color": "eyes-green"
+		},
+		"mouth": {
+			"type": 1,
+		},
+		"facial_hair": {
+			"type": 0,
+			"color": "",
+		},
+		"face_paint": {
+			"type": 0,
+			"color": "",
+		},
+		"accessories": {
+			"types": ""
+		}
+	},
+	"dialog": {
+		
+	}
+}

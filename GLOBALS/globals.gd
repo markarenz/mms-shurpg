@@ -28,6 +28,7 @@ signal player_health_updated(new_health: float)
 signal player_death()
 signal xp_updated()
 signal ship_light_changed()
+signal dialog_activated(dialogType: String, contentId: String)
 
 func set_camera_lock(val: bool) -> void:
 	camera_lock = val
@@ -64,3 +65,8 @@ func change_player_light(value: int) -> void:
 #func clearInputs() -> void:
 	#for action in InputMap.get_actions():
 		#Input.action_release(action)
+
+func activateDialog(dialogType: String, contentId: String):
+	print('dialog_activated emit')
+	dialog_activated.emit(dialogType, contentId)
+	

@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://cfs6wt73thxn2"]
+
+[ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialog_npc.gd" id="1_wio3x"]
+[ext_resource type="Texture2D" uid="uid://d4caypthkx1ou" path="res://close_button_pressed.tres" id="2_0m8fo"]
+[ext_resource type="Texture2D" uid="uid://c1qq5xsw54guh" path="res://close_button_hover.tres" id="2_7v618"]
+[ext_resource type="Texture2D" uid="uid://bdmwynfdrp6tm" path="res://SCENES/NPCs/faces_hair_back.png" id="2_bwkhe"]
+[ext_resource type="Texture2D" uid="uid://n2ym8toxwvbc" path="res://close_button_normal.tres" id="3_7v618"]
+[ext_resource type="Texture2D" uid="uid://bj4f7awfgycqs" path="res://SCENES/NPCs/faces_hair_front.png" id="3_pt6eu"]
+[ext_resource type="Texture2D" uid="uid://bfaao6aqc7qc4" path="res://SCENES/NPCs/faces_head.png" id="4_dnvo4"]
+[ext_resource type="Texture2D" uid="uid://b3egjnadfy5v3" path="res://SCENES/NPCs/faces_mouth.png" id="5_28fix"]
+[ext_resource type="Texture2D" uid="uid://m0wro4jpof6f" path="res://SCENES/NPCs/faces_neck.png" id="6_st713"]
+[ext_resource type="Texture2D" uid="uid://yxe3jh2w32tq" path="res://SCENES/NPCs/faces_torso.png" id="8_0m8fo"]
+[ext_resource type="Texture2D" uid="uid://bqien1le1iv8p" path="res://SCENES/NPCs/face_sprite_brows.png" id="9_28fix"]
+[ext_resource type="Texture2D" uid="uid://cxruy5wjtt8nu" path="res://SCENES/NPCs/faces_eyes.png" id="9_pt6eu"]
+[ext_resource type="Texture2D" uid="uid://ct0j3mwdco6iy" path="res://SCENES/NPCs/face_sprite_noses.png" id="11_28fix"]
+[ext_resource type="Texture2D" uid="uid://dk7h4pje0n02q" path="res://SCENES/NPCs/face_sprite_eyes.png" id="11_st713"]
+
+[sub_resource type="Gradient" id="Gradient_0m8fo"]
+colors = PackedColorArray(0.05, 0.05, 0.05, 0.9411765, 0.05, 0.05, 0.05, 0.78431374)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yvle0"]
+gradient = SubResource("Gradient_0m8fo")
+fill_from = Vector2(0, 0.09615385)
+fill_to = Vector2(0, 0.7777778)
+
+[sub_resource type="Animation" id="Animation_iqtpi"]
+length = 0.1
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_f2aep"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FacesMouth:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_13hut"]
+_data = {
+&"RESET": SubResource("Animation_iqtpi"),
+&"idle": SubResource("Animation_f2aep")
+}
+
+[sub_resource type="Animation" id="Animation_qswva"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Face:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-125, 120)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CloseButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(430, 11)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BG:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7v618"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Face:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(120, 120), Vector2(-125, 120)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CloseButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(402, 7), Vector2(430, 7)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BG:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0m8fo"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Face:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 0.43333334),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Vector2(-125, 120), Vector2(120, 120)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CloseButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.43333334),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(430, 7), Vector2(402, 7)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BG:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qswva"]
+_data = {
+&"RESET": SubResource("Animation_qswva"),
+&"close": SubResource("Animation_7v618"),
+&"open": SubResource("Animation_0m8fo")
+}
+
+[node name="UiDialogNPC" type="Control" unique_id=1850727080]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_wio3x")
+
+[node name="BG" type="TextureRect" parent="." unique_id=347665276]
+layout_mode = 0
+offset_right = 426.0
+offset_bottom = 240.0
+texture = SubResource("GradientTexture2D_yvle0")
+
+[node name="Label" type="Label" parent="." unique_id=330166491]
+layout_mode = 0
+offset_left = 315.0
+offset_top = 212.0
+offset_right = 422.0
+offset_bottom = 235.0
+text = "DIALOG TEMP"
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=1531260023]
+process_mode = 2
+layout_mode = 0
+offset_left = 430.0
+offset_top = 11.0
+offset_right = 447.0
+offset_bottom = 28.0
+action_mode = 0
+texture_normal = ExtResource("2_7v618")
+texture_pressed = ExtResource("2_0m8fo")
+texture_hover = ExtResource("2_7v618")
+texture_disabled = ExtResource("3_7v618")
+texture_focused = ExtResource("2_7v618")
+
+[node name="Face" type="Node2D" parent="." unique_id=725070889]
+position = Vector2(-125, 120)
+
+[node name="FacesHairBack" type="Sprite2D" parent="Face" unique_id=1436265002]
+modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
+texture = ExtResource("2_bwkhe")
+
+[node name="FacesNeck" type="Sprite2D" parent="Face" unique_id=920760136]
+modulate = Color(0.7, 0.5656, 0.44799998, 1)
+texture = ExtResource("6_st713")
+
+[node name="FacesHead" type="Sprite2D" parent="Face" unique_id=317118031]
+modulate = Color(0.79, 0.63358, 0.5056, 1)
+texture = ExtResource("4_dnvo4")
+
+[node name="FacesMouth" type="Sprite2D" parent="Face" unique_id=584890016]
+modulate = Color(0.99999875, 0.20867932, 0.25588498, 1)
+texture = ExtResource("5_28fix")
+
+[node name="NOSE" type="Sprite2D" parent="Face" unique_id=1801277365]
+modulate = Color(0.7882353, 0.63529414, 0.5058824, 1)
+position = Vector2(2, -22)
+texture = ExtResource("11_28fix")
+hframes = 2
+
+[node name="FacesEyes" type="Sprite2D" parent="Face" unique_id=1544230566]
+visible = false
+modulate = Color(0.97330624, 0.9601641, 0.9959615, 1)
+position = Vector2(0, 8)
+texture = ExtResource("9_pt6eu")
+
+[node name="EYE_L" type="Sprite2D" parent="Face" unique_id=1429583836]
+position = Vector2(-19, -43)
+texture = ExtResource("11_st713")
+hframes = 3
+vframes = 2
+frame = 2
+
+[node name="EYE_L_IRIS" type="Sprite2D" parent="Face/EYE_L" unique_id=2015187058]
+modulate = Color(0.6563469, 0.70873415, 0.9425501, 1)
+texture = ExtResource("11_st713")
+hframes = 3
+vframes = 2
+
+[node name="EYE_L_LID" type="Sprite2D" parent="Face/EYE_L" unique_id=1680207802]
+visible = false
+modulate = Color(0.73, 0.58984, 0.4672, 1)
+texture = ExtResource("11_st713")
+hframes = 3
+vframes = 2
+frame = 1
+
+[node name="EYE_R" type="Sprite2D" parent="Face" unique_id=2096430951]
+position = Vector2(23, -43)
+texture = ExtResource("11_st713")
+flip_h = true
+hframes = 3
+vframes = 2
+frame = 2
+
+[node name="EYE_R_IRIS" type="Sprite2D" parent="Face/EYE_R" unique_id=1575391695]
+modulate = Color(0.654902, 0.70980394, 0.9411765, 1)
+texture = ExtResource("11_st713")
+hframes = 3
+vframes = 2
+
+[node name="EYE_R_LID" type="Sprite2D" parent="Face/EYE_R" unique_id=155545373]
+visible = false
+modulate = Color(0.7294118, 0.5882353, 0.46666667, 1)
+texture = ExtResource("11_st713")
+flip_h = true
+hframes = 3
+vframes = 2
+frame = 1
+
+[node name="BROW_L" type="Sprite2D" parent="Face" unique_id=1931277823]
+modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
+position = Vector2(-20, -60)
+texture = ExtResource("9_28fix")
+hframes = 2
+vframes = 2
+
+[node name="BROW_R" type="Sprite2D" parent="Face" unique_id=191578742]
+modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
+position = Vector2(26, -60)
+rotation = 3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("9_28fix")
+hframes = 2
+vframes = 2
+
+[node name="FacesHairFront" type="Sprite2D" parent="Face" unique_id=539248299]
+modulate = Color(0.62078774, 0.32737815, 0.092562996, 1)
+texture = ExtResource("3_pt6eu")
+
+[node name="FacesTorso" type="Sprite2D" parent="Face" unique_id=925362948]
+modulate = Color(0.59000003, 0.6583333, 1, 1)
+texture = ExtResource("8_0m8fo")
+
+[node name="FACIAL_ANIMATIONS" type="AnimationPlayer" parent="Face" unique_id=2021565805]
+process_mode = 2
+libraries/ = SubResource("AnimationLibrary_13hut")
+autoplay = &"RESET"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1824931286]
+libraries/ = SubResource("AnimationLibrary_qswva")
+autoplay = &"open"
+
+[connection signal="button_up" from="CloseButton" to="." method="_on_close_button_button_up"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

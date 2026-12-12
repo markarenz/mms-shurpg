@@ -78,7 +78,7 @@ func _on_player_hurt_area_entered(area: Area2D) -> void:
 			Globals.player_health_change(-1 * target.damage)
 		hurt.start_invincibility(0.5)
 
-func _on_hurt_body_entered(body: Node2D) -> void:
+func _on_hurt_body_entered(_body: Node2D) -> void:
 	if not Globals.player_input_lock:
 		var splash = splash_scene.instantiate()
 		get_tree().current_scene.add_child(splash)

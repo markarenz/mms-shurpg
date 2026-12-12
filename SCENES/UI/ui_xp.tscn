@@ -11,7 +11,8 @@ script = ExtResource("1_l8y8n")
 
 [node name="Label" type="Label" parent="." unique_id=1456899942]
 offset_left = -122.0
-offset_bottom = 23.0
+offset_top = -6.0
+offset_bottom = 17.0
 theme = SubResource("Theme_xr582")
 text = "0"
 horizontal_alignment = 2

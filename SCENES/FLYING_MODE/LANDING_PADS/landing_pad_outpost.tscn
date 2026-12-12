@@ -8,7 +8,7 @@
 size = Vector2(62, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wn2pq"]
-size = Vector2(44, 3)
+size = Vector2(16, 3)
 
 [sub_resource type="Animation" id="Animation_7740u"]
 length = 0.001
@@ -34,7 +34,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -46,7 +46,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -130,7 +130,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.19607843)]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -142,7 +142,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.19607843)]
+"values": [Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_17fgt"]
@@ -449,7 +449,7 @@ offset_bottom = 1.0
 color = Color(1, 1, 1, 0)
 
 [node name="Bubble_Back_L" type="Sprite2D" parent="Bubble_Back_Left_Mask" unique_id=314659250]
-modulate = Color(1, 1, 1, 0.19607843)
+modulate = Color(1, 1, 1, 0)
 position = Vector2(-15, 22)
 rotation = 3.1415925
 scale = Vector2(1, -1)
@@ -466,7 +466,7 @@ offset_bottom = 1.0
 color = Color(1, 1, 1, 0)
 
 [node name="Bubble_Back_R" type="Sprite2D" parent="Bubble_Back_Right_Mask" unique_id=1258646128]
-modulate = Color(1, 1, 1, 0.19607843)
+modulate = Color(1, 1, 1, 0)
 position = Vector2(16, 22)
 rotation = 3.1415925
 scale = Vector2(-1, -1)
@@ -483,6 +483,7 @@ offset_right = 34.0
 color = Color(1, 1, 1, 0)
 
 [node name="Bubble_L" type="Node2D" parent="BUBBLE_MASK" unique_id=1714787969]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(34, 38)
 rotation = -1.3089969
 
@@ -494,6 +495,7 @@ vframes = 4
 frame = 4
 
 [node name="Bubble_R" type="Node2D" parent="BUBBLE_MASK" unique_id=1542469065]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(34, 38)
 rotation = 1.3089969
 

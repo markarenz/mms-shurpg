@@ -4,11 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://dw1er3ialt8oa" path="res://SCENES/UI/pause.tscn" id="2_dys71"]
 [ext_resource type="PackedScene" uid="uid://cuokopo2dacxh" path="res://SCENES/UI/transition.tscn" id="3_rmnbr"]
 [ext_resource type="PackedScene" uid="uid://go6xaitohhdw" path="res://SCENES/UI/ui_xp.tscn" id="4_qw8cq"]
+[ext_resource type="PackedScene" uid="uid://cfs6wt73thxn2" path="res://SCENES/UI/ui_dialog_npc.tscn" id="5_iddhf"]
 
 [node name="HUD" type="CanvasLayer" unique_id=74590702]
 
 [node name="UiHealth" parent="." unique_id=438146623 instance=ExtResource("1_04ikg")]
-position = Vector2(5, 5)
+position = Vector2(8, 8)
 
 [node name="Pause" parent="." unique_id=548299922 instance=ExtResource("2_dys71")]
 process_mode = 3
@@ -17,4 +18,6 @@ visible = false
 [node name="Transition" parent="." unique_id=1555234351 instance=ExtResource("3_rmnbr")]
 
 [node name="UiXp" parent="." unique_id=1136971161 instance=ExtResource("4_qw8cq")]
-position = Vector2(421, 0)
+position = Vector2(419, 8)
+
+[node name="UiDialog" parent="." unique_id=394601374 instance=ExtResource("5_iddhf")]
