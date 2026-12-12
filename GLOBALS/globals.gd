@@ -3,7 +3,7 @@ extends Node
 # Ephemeral Vars
 var player_input_lock = false
 var camera_lock = false
-
+var can_pause = true
 # Vars that are saved/loaded
 var stats = {
 	"player": {
@@ -13,12 +13,12 @@ var stats = {
 		"facing": 1,
 		"area": 'area_0',
 		"area_last": '',
-		"flags": {},
 		"inventory": {},
 	},
 	"ship": {
 		"light_level": 4,
-	}
+	},
+	"flags": {},
 }
 
 signal camera_lock_changed()
@@ -29,6 +29,8 @@ signal player_death()
 signal xp_updated()
 signal ship_light_changed()
 signal dialog_activated(dialogType: String, contentId: String)
+signal flag_changed(flag_name: String)
+signal can_pause_changed(value: bool)
 
 func set_camera_lock(val: bool) -> void:
 	camera_lock = val
@@ -66,7 +68,16 @@ func change_player_light(value: int) -> void:
 	#for action in InputMap.get_actions():
 		#Input.action_release(action)
 
-func activateDialog(dialogType: String, contentId: String):
-	print('dialog_activated emit')
+func activate_dialog(dialogType: String, contentId: String):
 	dialog_activated.emit(dialogType, contentId)
-	
+
+func set_flag(flag: String, value: bool) -> void:
+	stats.flags[flag] = value
+	flag_changed.emit(flag)
+
+func get_flag(flag: String) -> bool:
+	return stats.flags[flag]
+
+func set_can_pause(value: bool) -> void:
+	can_pause = (value)
+	can_pause_changed.emit(can_pause)

@@ -1,7 +1,8 @@
-[gd_resource type="AtlasTexture" format=3 uid="uid://c1qq5xsw54guh"]
+[gd_resource type="AtlasTexture" format=3 uid="uid://dr23gkp6u5klx"]
 
-[ext_resource type="Texture2D" uid="uid://d1w0co41abrjv" path="res://SCENES/UI/buttons/buttons.png" id="1_ly604"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7v618"]
+load_path = "res://.godot/imported/buttons.png-9ddfb020dfbd2781aa7178d67d0d0395.ctex"
 
 [resource]
-atlas = ExtResource("1_ly604")
-region = Rect2(32, 0, 17, 17)
+atlas = SubResource("CompressedTexture2D_7v618")
+region = Rect2(16, 0, 17, 17)

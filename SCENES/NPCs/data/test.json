@@ -1,42 +1,116 @@
 {
-	"id": "test",
-	"portrait": {
-		"head": {
-			"type": 1,
-			"color": "skin-light"
-		},
-		"brows": {
-			"type": 1,
-			"color": "hair-brown",
-			"flip_h": false
-		},
-		"nose": {
-			"type": 1
-		},
-		"hair": {
-			"type": 1,
-			"color": "hair-brown"
-		},
-		"eyes": {
-			"type": 1,
-			"color": "eyes-green"
-		},
-		"mouth": {
-			"type": 1,
-		},
-		"facial_hair": {
-			"type": 0,
-			"color": "",
-		},
-		"face_paint": {
-			"type": 0,
-			"color": "",
-		},
-		"accessories": {
-			"types": ""
-		}
+  "id": "test",
+  "portrait": {
+	"head": {
+	  "type": 1,
+	  "color": "skin-light"
 	},
-	"dialog": {
-		
+	"brows": {
+	  "type": 1,
+	  "color": "hair-brown",
+	  "flip_h": false
+	},
+	"nose": {
+	  "type": 1
+	},
+	"hair": {
+	  "type": 1,
+	  "color": "hair-brown"
+	},
+	"eyes": {
+	  "type": 1,
+	  "color": "eyes-green"
+	},
+	"mouth": {
+	  "type": 1
+	},
+	"facial_hair": {
+	  "type": 0,
+	  "color": ""
+	},
+	"face_paint": {
+	  "type": 0,
+	  "color": ""
+	},
+	"accessories": {
+	  "types": ""
 	}
+  },
+  "flag_checks": [
+	{
+	  "flag": "some_flag",
+	  "actions": [
+		{
+		  "verb": "set_greeting",
+		  "noun": "greeting_2"
+		}
+	  ]
+	}
+  ],
+  "dialog": {
+	"greeting_1": {
+	  "text": [
+		"Hello, there. Are you new here? That's just fine.",
+		"Lorem ipsil dolor sit amet? This is a second page.",
+        "And this is page 3. Is that OK with you?"
+	  ],
+	  "replies": [
+		{
+		  "text": "I'm from the Rift over beyond the gate. How can I earn credits?",
+		  "next": "cash"
+		},
+		{
+		  "text": "What do you know about Zanon? That's a name I just made up.",
+		  "next": "zanon",
+		  "actions": []
+		}
+	  ]
+	},
+	"zanon": {
+	  "text": [
+        "I never heard of the fella. You might ask about the fine PINOT at the Bargorie down the way."
+	  ],
+	  "actions": [
+		{
+		  "verb": "add_vocab",
+		  "noun": "PINOT"
+		}
+	  ],
+	  "replies": [
+		{
+		  "text": "Maybe I will go check that out. Thanks, bro.",
+		  "next": ""
+		}
+	  ]
+	},
+	"cash": {
+	  "text": [
+		"There's plenty to be made mining the asteroids that come our way.",
+        "Some of them have iron or other minerals you can use to make stuff."
+	  ],
+	  "actions": [],
+	  "replies": [
+		{
+		  "text": "Thanks.",
+		  "next": ""
+		}
+	  ]
+	},
+	"greeting_2": {
+	  "text": [
+        "This is a second greeting that comes up when you have done a thing."
+	  ],
+	  "replies": [
+		{
+		  "text": "I'm from the Rift over beyond the gate. How can I earn credits?",
+		  "next": "cash"
+		},
+		{
+		  "text": "Yo. What do you know about Zanon?",
+		  "next": "zanon",
+		  "actions": []
+		}
+	  ]
+	}
+  }
 }

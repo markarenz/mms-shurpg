@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b1jn8lf044y6"]
+
+[ext_resource type="Texture2D" uid="uid://cdqg5gg63yf5j" path="res://next_button_normal.tres" id="1_ihyfk"]
+[ext_resource type="Texture2D" uid="uid://dhpn8neqsagqi" path="res://next_button_pressed.tres" id="2_dxoj4"]
+
+[node name="BUTON_NEXT" type="TextureButton" unique_id=412911806]
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_ihyfk")
+texture_pressed = ExtResource("2_dxoj4")
+texture_hover = ExtResource("2_dxoj4")
+texture_focused = ExtResource("2_dxoj4")

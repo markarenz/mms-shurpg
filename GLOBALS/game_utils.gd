@@ -14,6 +14,7 @@ const DIALOG_TYPES = {
 	"NPC": 'npc',
 	"SHOP": 'shop'
 }
+const DEFAULT_GREETING_KEY = 'greeting_1'
 
 const PORTRAIT_COLORS = {
 	"skin-light": "c9a281",

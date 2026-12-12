@@ -10,6 +10,10 @@ func process_health() -> void:
 func run_process() -> void:
 	if is_active:
 		$AnimationPlayer.play('process')
+
+		# TODO: REMOVE, THIS IS JUST FOR TESTING DIALOG FLAGS
+		Globals.set_flag("some_flag", true)
+
 		await $AnimationPlayer.animation_finished
 		run_process()
 	if Globals.stats.player.health >= Globals.stats.player.max_health:

@@ -18,4 +18,4 @@ func _on_area_process_trigger_body_exited(_body: Node2D) -> void:
 	animation_player.play_backwards('close')
 
 func activateOutpost():
-	Globals.activateDialog(outpost_type, npc_id)
+	Globals.activate_dialog(outpost_type, npc_id)
