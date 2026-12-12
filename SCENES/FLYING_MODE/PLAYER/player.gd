@@ -49,10 +49,13 @@ func movement_loop(delta: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		move_and_slide()
 
+		var light = $PointLight2D
 		if move_direction.x < 0:
 			Globals.stats.player.facing = -1
+			light.scale.x = -1.0
 		elif move_direction.x > 0:
 			Globals.stats.player.facing = 1
+			light.scale.x = 1.0
 
 		playerGroup.scale.x = Globals.stats.player.facing
 
