@@ -1,5 +1,9 @@
 extends Button
 
+@onready var anim = $ANIM
+
+var highlight_open = false
+
 const BUTTON_STATES = {
 	"DEFAULT": 'default',
 	"HOVER": "hover",
@@ -18,12 +22,17 @@ func _ready() -> void:
 	configButtonState(BUTTON_STATES.DEFAULT)
 
 func configButtonState(newState: String):
+	if (!highlight_open && buttonState != newState && newState != BUTTON_STATES.DEFAULT):
+		anim.play('open')
+		highlight_open = true
+	if (highlight_open && buttonState != newState && newState == BUTTON_STATES.DEFAULT):
+		anim.play('close')
+		highlight_open = false
 	buttonState = newState
 	var line = $LINE
 	if (buttonState == BUTTON_STATES.DEFAULT):
-		line.visible = false
+		pass
 	else:
-		line.visible = true
 		if (buttonState == BUTTON_STATES.HOVER):
 			line.color = LINE_COLORS.HOVER
 		if (buttonState == BUTTON_STATES.FOCUS):
