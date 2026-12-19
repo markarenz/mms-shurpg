@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cfs6wt73thxn2"]
+[gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialog.gd" id="1_7mi2d"]
 

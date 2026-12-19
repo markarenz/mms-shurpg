@@ -116,7 +116,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.13333334, 0.4666667),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
-"values": [Vector2(8, 166), Vector2(8, 250)]
+"values": [Vector2(8, 180), Vector2(8, 250)]
 }
 
 [sub_resource type="Animation" id="Animation_0m8fo"]
@@ -165,10 +165,10 @@ tracks/3/path = NodePath("SPEECH:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.23333333, 0.5, 0.56666666),
+"times": PackedFloat32Array(0.23333333, 0.43333334, 0.56666666),
 "transitions": PackedFloat32Array(0.5, 1, 0.5),
 "update": 0,
-"values": [Vector2(8, 240), Vector2(8, 166), Vector2(8, 240)]
+"values": [Vector2(8, 240), Vector2(8, 180), Vector2(8, 240)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qswva"]
@@ -213,6 +213,7 @@ bg_color = Color(0, 0, 0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0m8fo"]
 line_spacing = 0.0
+font_size = 12
 
 [sub_resource type="Animation" id="Animation_iki1w"]
 length = 0.001
@@ -238,7 +239,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-230, 40)]
+"values": [Vector2(-230, 34)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -402,7 +403,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.033333335, 0.4),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector2(-230, 40), Vector2(0, 40)]
+"values": [Vector2(-230, 34), Vector2(0, 34)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -414,7 +415,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.06666667, 0.43333334),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector2(-230, 80), Vector2(0, 80)]
+"values": [Vector2(-230, 68), Vector2(0, 68)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -426,7 +427,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.1, 0.46666667),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector2(-230, 120), Vector2(0, 120)]
+"values": [Vector2(-230, 102), Vector2(0, 102)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -622,7 +623,7 @@ layout_mode = 0
 offset_left = 8.0
 offset_top = 166.0
 offset_right = 418.0
-offset_bottom = 232.0
+offset_bottom = 217.00002
 theme_override_styles/panel = SubResource("StyleBoxFlat_13hut")
 
 [node name="LABEL" type="Label" parent="SPEECH" unique_id=1289150149]
@@ -630,10 +631,11 @@ custom_maximum_size = Vector2(404, 60)
 layout_mode = 0
 offset_left = 9.0
 offset_top = 4.0
-offset_right = 409.0
-offset_bottom = 61.0
+offset_right = 413.0
+offset_bottom = 46.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("15_qswva")
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_f2aep")
 theme_override_styles/focus = SubResource("StyleBoxFlat_iqtpi")
 text = "Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby! Oh yeah, baby!"
@@ -643,8 +645,8 @@ max_lines_visible = 3
 
 [node name="BUTTON_NEXT" parent="SPEECH" unique_id=412911806 instance=ExtResource("13_0m8fo")]
 layout_mode = 0
-offset_top = 59.0
-offset_bottom = 75.0
+offset_top = 44.0
+offset_bottom = 60.0
 
 [node name="BUTTON_PREV" parent="SPEECH" unique_id=1459669067 instance=ExtResource("13_0m8fo")]
 layout_mode = 0
@@ -671,9 +673,9 @@ focus_previous = NodePath("")
 
 [node name="OPTION2" parent="OPTIONS" unique_id=1725620087 instance=ExtResource("14_qswva")]
 offset_left = -230.0
-offset_top = 40.0
+offset_top = 34.0
 offset_right = -26.0
-offset_bottom = 76.0
+offset_bottom = 64.0
 focus_neighbor_left = NodePath("")
 focus_neighbor_top = NodePath("")
 focus_neighbor_right = NodePath("")
@@ -687,7 +689,7 @@ text = "2"
 offset_left = -230.0
 offset_top = 80.0
 offset_right = -26.0
-offset_bottom = 116.0
+offset_bottom = 110.0
 focus_neighbor_left = NodePath("")
 focus_neighbor_top = NodePath("")
 focus_neighbor_right = NodePath("")
@@ -701,7 +703,7 @@ text = "3"
 offset_left = -230.0
 offset_top = 120.0
 offset_right = -26.0
-offset_bottom = 156.0
+offset_bottom = 149.99994
 focus_neighbor_left = NodePath("")
 focus_neighbor_top = NodePath("")
 focus_neighbor_right = NodePath("")

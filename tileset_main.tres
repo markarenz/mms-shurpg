@@ -5,10 +5,10 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1xfn7"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7wymh"]
-polygon = PackedVector2Array(-9.144378, 9.053368, 8.661636, 8.855524, 8.661636, -8.851567, -8.649767, -8.851567)
+polygon = PackedVector2Array(-9.144378, 9.053368, 9, 9, 8.661636, -8.851567, -8.649767, -8.851567)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_iyccy"]
-polygon = PackedVector2Array(-8, -8, -8, 0, 8, 0, 8, -8)
+polygon = PackedVector2Array(-8.5, -8.5, -8.5, 0.5, 8.5, 0.5, 8.5, -8.5)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_q1tp8"]
 polygon = PackedVector2Array(-8, -8, -8, -5, -7, -5, -7, -3, -6, -3, -6, -1, -5, -1, -5, 1, -4, 1, -4, 2, -3, 2, -3, 3, -2, 3, -2, 6, -1, 6, -1, 7, 0, 7, 0, 8, 1, 8, 1, 7, 2, 7, 2, 5, 3, 5, 3, 3, 4, 3, 4, 2, 5, 2, 5, -1, 6, -1, 6, -2, 7, -2, 7, -3, 8, -3, 8, -8)
