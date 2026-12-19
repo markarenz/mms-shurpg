@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ct0j3mwdco6iy" path="res://SCENES/NPCs/face_sprite_noses.png" id="11_28fix"]
 [ext_resource type="Texture2D" uid="uid://dk7h4pje0n02q" path="res://SCENES/NPCs/face_sprite_eyes.png" id="11_st713"]
 [ext_resource type="PackedScene" uid="uid://b1jn8lf044y6" path="res://SCENES/UI/buttons/buton_caret.tscn" id="13_0m8fo"]
+[ext_resource type="Texture2D" uid="uid://dx8yl7am5nrn2" path="res://SCENES/UI/buttons/dialog_ui.png" id="13_iqtpi"]
 [ext_resource type="Texture2D" uid="uid://bvhjqdvvubp65" path="res://SCENES/NPCs/face_sprite_mouths.png" id="13_qswva"]
 [ext_resource type="PackedScene" uid="uid://b2le4avy845tm" path="res://SCENES/UI/buttons/dialog_option_button.tscn" id="14_qswva"]
 [ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="15_qswva"]
@@ -195,16 +196,69 @@ atlas = ExtResource("4_qswva")
 region = Rect2(32, 0, 17, 17)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13hut"]
-bg_color = Color(0, 0, 0, 0.5882353)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+bg_color = Color(0, 0, 0, 0)
 border_color = Color(1, 1, 1, 0.19607843)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+
+[sub_resource type="Animation" id="Animation_iqtpi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LIGHT_2/LIGHT:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LIGHT_1/LIGHT:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f2aep"]
+resource_name = "start"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LIGHT_1/LIGHT:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 0.76666665, 1.0001712, 1.2668378, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LIGHT_2/LIGHT:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.76666665, 1.0001712, 1.2668378, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_13hut"]
+_data = {
+&"RESET": SubResource("Animation_iqtpi"),
+&"start": SubResource("Animation_f2aep")
+}
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f2aep"]
 bg_color = Color(0, 0, 0, 0)
@@ -303,7 +357,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.06666667, 0.43333334),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
-"values": [Vector2(0, 40), Vector2(-230, 40)]
+"values": [Vector2(0, 34), Vector2(-230, 34)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -315,7 +369,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.13333334, 0.5),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
-"values": [Vector2(0, 80), Vector2(-230, 80)]
+"values": [Vector2(0, 68), Vector2(-230, 68)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -327,7 +381,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.19999999, 0.56666666),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
-"values": [Vector2(0, 120), Vector2(-230, 120)]
+"values": [Vector2(0, 102), Vector2(-230, 102)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -626,12 +680,109 @@ offset_right = 418.0
 offset_bottom = 217.00002
 theme_override_styles/panel = SubResource("StyleBoxFlat_13hut")
 
+[node name="ANIM_LIGHTS" type="AnimationPlayer" parent="SPEECH" unique_id=565672538]
+libraries/ = SubResource("AnimationLibrary_13hut")
+
+[node name="LIGHT_1" type="Sprite2D" parent="SPEECH" unique_id=874774344]
+position = Vector2(0, 16)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 8
+
+[node name="LIGHT" type="Sprite2D" parent="SPEECH/LIGHT_1" unique_id=1681838734]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+
+[node name="LIGHT_2" type="Sprite2D" parent="SPEECH" unique_id=776327945]
+position = Vector2(0, 34)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 8
+
+[node name="LIGHT" type="Sprite2D" parent="SPEECH/LIGHT_2" unique_id=706437364]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+
+[node name="FRAME" type="Sprite2D" parent="SPEECH" unique_id=2141589907]
+position = Vector2(8, 4)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 1
+
+[node name="TR" type="Sprite2D" parent="SPEECH/FRAME" unique_id=1193869066]
+position = Vector2(398, 0)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 3
+
+[node name="BR" type="Sprite2D" parent="SPEECH/FRAME" unique_id=461582608]
+position = Vector2(398, 43)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 19
+
+[node name="BL" type="Sprite2D" parent="SPEECH/FRAME" unique_id=1973808241]
+position = Vector2(0, 43)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 17
+
+[node name="R" type="Sprite2D" parent="SPEECH/FRAME" unique_id=21129346]
+position = Vector2(398, 21.5)
+scale = Vector2(1, 4.375)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 11
+
+[node name="L" type="Sprite2D" parent="SPEECH/FRAME" unique_id=265586187]
+position = Vector2(0, 21.5)
+scale = Vector2(1, 4.375)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 9
+
+[node name="T" type="Sprite2D" parent="SPEECH/FRAME" unique_id=281005924]
+position = Vector2(199.00002, 0)
+scale = Vector2(48.75, 1)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 2
+
+[node name="B" type="Sprite2D" parent="SPEECH/FRAME" unique_id=301723833]
+position = Vector2(199, 43)
+scale = Vector2(48.749996, 1)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 18
+
+[node name="BG" type="Sprite2D" parent="SPEECH/FRAME" unique_id=579541357]
+position = Vector2(198.99998, 21.5)
+scale = Vector2(48.749996, 4.375)
+texture = ExtResource("13_iqtpi")
+hframes = 8
+vframes = 3
+frame = 10
+
 [node name="LABEL" type="Label" parent="SPEECH" unique_id=1289150149]
 custom_maximum_size = Vector2(404, 60)
 layout_mode = 0
-offset_left = 9.0
+offset_left = 10.0
 offset_top = 4.0
-offset_right = 413.0
+offset_right = 400.0
 offset_bottom = 46.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("15_qswva")
@@ -644,11 +795,13 @@ autowrap_mode = 3
 max_lines_visible = 3
 
 [node name="BUTTON_NEXT" parent="SPEECH" unique_id=412911806 instance=ExtResource("13_0m8fo")]
+visible = false
 layout_mode = 0
 offset_top = 44.0
 offset_bottom = 60.0
 
 [node name="BUTTON_PREV" parent="SPEECH" unique_id=1459669067 instance=ExtResource("13_0m8fo")]
+visible = false
 layout_mode = 0
 offset_top = -9.0
 offset_bottom = 7.0
@@ -663,7 +816,7 @@ autoplay = &"RESET"
 
 [node name="OPTION1" parent="OPTIONS" unique_id=1501501326 instance=ExtResource("14_qswva")]
 offset_left = -230.0
-offset_right = -26.0
+offset_right = -23.0
 focus_neighbor_left = NodePath("")
 focus_neighbor_top = NodePath("")
 focus_neighbor_right = NodePath("")
@@ -674,7 +827,7 @@ focus_previous = NodePath("")
 [node name="OPTION2" parent="OPTIONS" unique_id=1725620087 instance=ExtResource("14_qswva")]
 offset_left = -230.0
 offset_top = 34.0
-offset_right = -26.0
+offset_right = -23.0
 offset_bottom = 64.0
 focus_neighbor_left = NodePath("")
 focus_neighbor_top = NodePath("")
@@ -688,7 +841,7 @@ text = "2"
 [node name="OPTION3" parent="OPTIONS" unique_id=1429337820 instance=ExtResource("14_qswva")]
 offset_left = -230.0
 offset_top = 80.0
-offset_right = -26.0
+offset_right = -23.0
 offset_bottom = 110.0
 focus_neighbor_left = NodePath("")
 focus_neighbor_top = NodePath("")
@@ -702,7 +855,7 @@ text = "3"
 [node name="OPTION4" parent="OPTIONS" unique_id=1316573648 instance=ExtResource("14_qswva")]
 offset_left = -230.0
 offset_top = 120.0
-offset_right = -26.0
+offset_right = -23.0
 offset_bottom = 149.99994
 focus_neighbor_left = NodePath("")
 focus_neighbor_top = NodePath("")

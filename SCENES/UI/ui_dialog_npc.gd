@@ -159,6 +159,7 @@ func close_dialog():
 	if are_options_open:
 		anim_options.play('close')
 	await anim_player.animation_finished
+	are_options_open = false
 	Globals.set_can_pause(true)
 	current_content_id = ''
 	visible = false
@@ -212,7 +213,9 @@ func load_dialog_options():
 	var replies = dialog_obj.replies
 	setup_option_buttons(replies, true)
 	$"OPTIONS/OPTION1".grab_focus.call_deferred()
-	anim_options.play('open')
+	#Don't openthis if it's already open
+	if (!are_options_open):
+		anim_options.play('open')
 	await anim_options.animation_finished
 	are_options_open = true
 	setup_option_buttons(replies, false)
@@ -257,7 +260,7 @@ func npc_speech():
 	var length_text = current_dialog.text[dialog_page].length()
 	var spech_iterations = floori(length_text / 20)
 	set_up_next_prev_buttons()
-
+	$SPEECH/ANIM_LIGHTS.play('start')
 	speak(spech_iterations)
 
 func set_up_next_prev_buttons():

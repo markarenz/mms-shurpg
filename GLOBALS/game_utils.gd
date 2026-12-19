@@ -10,6 +10,12 @@ const Z_INDEX = {
 	"ENEMIES": 1
 }
 
+const COLORS = {
+	'PRIMARY': Color(0.075, 0.471, 0.525, 1.0),
+	'PRIMARY_75': Color(0.075, 0.471, 0.525, 0.75),
+	'PRIMARY_50': Color(0.075, 0.471, 0.525, 0.5),
+}
+
 const DIALOG_TYPES = {
 	"NPC": 'npc',
 	"SHOP": 'shop'

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpkb8wk4f5cee"
-path="res://.godot/imported/dialog-buttons.png-8587df463de179cb7daeaabc975c2f30.ctex"
+uid="uid://dx8yl7am5nrn2"
+path="res://.godot/imported/dialog_ui.png-052c08f481a941780d46ad4f96e062d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://SCENES/UI/buttons/dialog-buttons.png"
-dest_files=["res://.godot/imported/dialog-buttons.png-8587df463de179cb7daeaabc975c2f30.ctex"]
+source_file="res://SCENES/UI/buttons/dialog_ui.png"
+dest_files=["res://.godot/imported/dialog_ui.png-052c08f481a941780d46ad4f96e062d9.ctex"]
 
 [params]
 
