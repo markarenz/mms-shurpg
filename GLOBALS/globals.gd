@@ -13,6 +13,7 @@ var stats = {
 		"facing": 1,
 		"area": 'area_0',
 		"area_last": '',
+		"vocab": {},
 		"inventory": {},
 	},
 	"ship": {
@@ -31,6 +32,7 @@ signal ship_light_changed()
 signal dialog_activated(dialogType: String, contentId: String)
 signal flag_changed(flag_name: String)
 signal can_pause_changed(value: bool)
+signal vocab_updated(num_words: int)
 
 func set_camera_lock(val: bool) -> void:
 	camera_lock = val
@@ -81,3 +83,7 @@ func get_flag(flag: String) -> bool:
 func set_can_pause(value: bool) -> void:
 	can_pause = (value)
 	can_pause_changed.emit(can_pause)
+
+func add_vocab(value: String) -> void:
+	stats.player.vocab[value] = true	
+	vocab_updated.emit(stats.player.vocab.size())

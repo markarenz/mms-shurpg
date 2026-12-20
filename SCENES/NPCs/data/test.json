@@ -66,16 +66,22 @@
 		}
 	  ]
 	},
+	"unknown": {
+	  "text": [
+		"I don't know what you're talking about, sorry. Explore and talk to some other people.",
+	  ],
+	  "replies": [
+		{
+		  "text": "Ah, that's OK. I was just wondering.",
+		  "next": ""
+		},
+	  ]
+	},
 	"zanon": {
 	  "text": [
-        "I never heard of the fella. You might ask about the fine PINOT at the Bargorie down the way."
+        "I never heard of the fella. You might ask about the fine {{PINOT}} at the Bargorie down the way."
 	  ],
-	  "actions": [
-		{
-		  "verb": "add_vocab",
-		  "noun": "PINOT"
-		}
-	  ],
+	  "actions": [],
 	  "replies": [
 		{
 		  "text": "Maybe I will go check that out. Thanks, bro.",

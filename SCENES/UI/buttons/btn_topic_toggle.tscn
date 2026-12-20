@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://c75xwqe7u0ld"]
+
+[ext_resource type="Texture2D" uid="uid://74wd345j8h2o" path="res://dialog_topic_toggle_off.tres" id="1_gsso2"]
+[ext_resource type="Texture2D" uid="uid://bk0ao2oxbycna" path="res://dialog_topic_toggle_on.tres" id="2_o5rda"]
+[ext_resource type="Texture2D" uid="uid://c5y1euat1b7jc" path="res://SCENES/UI/buttons/dialog-mode-1.png" id="3_rgvnm"]
+[ext_resource type="Script" uid="uid://c6jjafheoy25b" path="res://SCENES/UI/buttons/btn_topic_toggle.gd" id="4_o5rda"]
+[ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="4_ud77s"]
+[ext_resource type="Texture2D" uid="uid://lw1jtjc438en" path="res://SCENES/FLYING_MODE/PLAYER/light_64.png" id="6_rgvnm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so64v"]
+atlas = ExtResource("3_rgvnm")
+region = Rect2(0, 26, 24, 13)
+margin = Rect2(2, 2, 2, 2)
+
+[sub_resource type="Animation" id="Animation_ud77s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BURST:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BURST:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rgvnm"]
+resource_name = "explode"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BURST:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(4.887581e-06, 0.65238285, 0.7472794, 1), Color(0, 0.6500001, 0.75, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BURST:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.698, 0.544), Vector2(1.5, 1.163)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ud77s"]
+_data = {
+&"RESET": SubResource("Animation_ud77s"),
+&"explode": SubResource("Animation_rgvnm")
+}
+
+[node name="BTN_TOPIC_TOGGLE" type="TextureButton" unique_id=583279370]
+offset_right = 28.0
+offset_bottom = 17.0
+toggle_mode = true
+texture_normal = ExtResource("1_gsso2")
+texture_pressed = ExtResource("2_o5rda")
+texture_disabled = SubResource("AtlasTexture_so64v")
+script = ExtResource("4_o5rda")
+
+[node name="LABEL" type="Label" parent="." unique_id=389886363]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.0
+offset_right = 22.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("4_ud77s")
+theme_override_font_sizes/font_size = 10
+text = "0"
+horizontal_alignment = 2
+
+[node name="BURST" type="Sprite2D" parent="." unique_id=477757286]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(14, 8)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("6_rgvnm")
+
+[node name="ANIM" type="AnimationPlayer" parent="." unique_id=674889106]
+libraries/ = SubResource("AnimationLibrary_ud77s")

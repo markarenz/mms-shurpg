@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://mf3ibi4r8014"]
+
+[ext_resource type="Texture2D" uid="uid://c5y1euat1b7jc" path="res://SCENES/UI/buttons/dialog-mode-1.png" id="1_l11rq"]
+
+[resource]
+atlas = ExtResource("1_l11rq")
+region = Rect2(0, 13, 24, 13)
+margin = Rect2(2, 2, 2, 2)

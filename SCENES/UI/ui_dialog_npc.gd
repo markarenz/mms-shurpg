@@ -14,6 +14,11 @@ extends Control
 @onready var button_prev = $"SPEECH/BUTTON_PREV"
 @onready var button_next = $"SPEECH/BUTTON_NEXT"
 
+const DIALOG_MODES = {
+	DIALOG = 'dialog',
+	VOCAB = 'vocab'
+}
+
 var is_active = false
 var is_speaking = false
 var dialog_page = 0
@@ -25,11 +30,15 @@ var current_content_id: String
 var current_dialog_key: String
 var portrait = {}
 var dialog = {}
+var topic_mode_active = false
+var topics = {}
 
 func _ready() -> void:
 	visible = false
 	Globals.dialog_activated.connect(open_dialog_with_content)
 	disable_option_buttons()
+	config_topic_mode()
+	set_up_topic_btns()
 
 func init_focus():
 	$"CloseButton".grab_focus.call_deferred()
@@ -67,7 +76,7 @@ func init_npc():
 		flag_checks = json.data.flag_checks
 	else:
 		push_error("JSON Parse Error: %s at line %d" % [json.get_error_message(), json.get_error_line()])
-
+	$VOCAB_BUTTON/BTN_TOPIC_TOGGLE.config_disabled(true)
 	init_portrait()
 	blink()
 
@@ -145,6 +154,8 @@ func speak(iterations: int):
 		if (is_active && iterations > 0):
 			speak(iterations - 1)
 		else:
+			set_up_next_prev_buttons()
+			await get_tree().create_timer(0.1).timeout
 			speak_complete()
 
 func speak_complete():
@@ -184,8 +195,6 @@ func process_action(verb: String, noun: String):
 	match verb:
 		"set_greeting":
 			greeting_key = noun
-		"add_vocab":
-			print("Add vocab stub.")
 		_:
 			print("ERROR: Unknown verb. ", verb)
 
@@ -213,12 +222,15 @@ func load_dialog_options():
 	var replies = dialog_obj.replies
 	setup_option_buttons(replies, true)
 	$"OPTIONS/OPTION1".grab_focus.call_deferred()
-	#Don't openthis if it's already open
+	# Don't openthis if it's already open
 	if (!are_options_open):
 		anim_options.play('open')
+	else:
+		print('NOT opening options because they seem to be already open')
 	await anim_options.animation_finished
 	are_options_open = true
 	setup_option_buttons(replies, false)
+	setup_dialog_mode_toggle()
 
 func dialog_option_selected(idx: int):
 	anim_options.play('close')
@@ -248,18 +260,22 @@ func npc_speech_start():
 
 func set_speech_text(new_text: String, animate: bool):
 	var label = $"SPEECH/LABEL"
-	label.text = new_text
+	var processed_text = process_dialog_text(new_text)
+	label.text = processed_text
 	if (animate):
 		label.visible_ratio = 0.0
 		var tween := create_tween()
 		tween.tween_property(label, "visible_ratio", 1.0, 0.5)
+
+func process_dialog_text(text: String) -> String:
+	var regex := RegEx.create_from_string("\\{\\{(.*?)\\}\\}")
+	return regex.sub(text, '[url="$1"][color=#25a8ba][b]$1[/b][/color][/url]', true)
 
 func npc_speech():
 	var current_dialog = dialog[current_dialog_key]
 	set_speech_text(current_dialog.text[dialog_page], true)
 	var length_text = current_dialog.text[dialog_page].length()
 	var spech_iterations = floori(length_text / 20)
-	set_up_next_prev_buttons()
 	$SPEECH/ANIM_LIGHTS.play('start')
 	speak(spech_iterations)
 
@@ -299,3 +315,67 @@ func _on_buton_prev_pressed() -> void:
 	if (dialog_page > 0):
 		dialog_page -= 1
 		npc_speech()
+
+
+func _on_label_meta_clicked(meta: Variant) -> void:
+	var word = str(meta)
+	Globals.add_vocab(word)
+
+func setup_dialog_mode_toggle():
+	$VOCAB_BUTTON/BTN_TOPIC_TOGGLE.config_disabled(false)
+
+func _on_btn_topic_toggle_pressed() -> void:
+	topic_mode_active = !topic_mode_active
+	config_topic_mode()
+
+func config_topic_mode():
+	if (topic_mode_active):
+		set_up_vocab()
+		$OPTIONS.visible = false
+		$VOCAB.visible = true
+	else:
+		$OPTIONS.visible = true
+		$VOCAB.visible = false
+	
+func set_up_vocab():
+	topics = Globals.stats.player.vocab
+	var keys = topics.keys()
+	var num_keys = keys.size()
+	for i in range(0, 3): 
+		var j = i + 1
+		var btn = get_node_or_null("VOCAB/TOPIC_BTNS/TOPIC_%d" % j)
+		if (i < num_keys):
+			btn.text = keys[i]
+			btn.visible = true
+		else:
+			btn.visible = false
+	if (topics.size() == 0):
+		$VOCAB/NO_TOPICS.visible = true
+		$VOCAB/TOPIC_BTNS.visible = false
+	else:
+		$VOCAB/NO_TOPICS.visible = false
+		$VOCAB/TOPIC_BTNS.visible = true
+		
+
+func set_up_topic_btns():
+	$VOCAB/TOPIC_BTNS/TOPIC_1.pressed.connect(_on_topic_pressed.bind(1))
+	$VOCAB/TOPIC_BTNS/TOPIC_2.pressed.connect(_on_topic_pressed.bind(2))
+	$VOCAB/TOPIC_BTNS/TOPIC_3.pressed.connect(_on_topic_pressed.bind(3))
+
+func _on_topic_pressed(which: int) -> void:
+	var i = which - 1;
+	var keys = topics.keys()
+	if (i < keys.size()):
+		current_dialog_key = keys[i]
+		if (!dialog.has(current_dialog_key)):
+			current_dialog_key = 'unknown'
+
+		topic_mode_active = false
+		config_topic_mode()
+
+		anim_options.play('RESET')
+		init_focus()
+		are_options_open = false
+		await anim_options.animation_finished
+		disable_option_buttons()
+		npc_speech_start()
