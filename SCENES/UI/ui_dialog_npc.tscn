@@ -468,6 +468,20 @@ tracks/7/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("..")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"options_anim_close_complete"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_13hut"]
 resource_name = "open"
@@ -568,6 +582,20 @@ tracks/7/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("..")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"options_anim_open_complete"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iki1w"]
 _data = {
@@ -575,6 +603,17 @@ _data = {
 &"close": SubResource("Animation_so64v"),
 &"open": SubResource("Animation_13hut")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yvle0"]
+bg_color = Color(0.028510949, 0.27407384, 0.30837244, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yvle0"]
 
@@ -942,10 +981,19 @@ offset_bottom = 24.0
 [node name="VOCAB" type="Node2D" parent="." unique_id=45124129]
 position = Vector2(12, 40)
 
+[node name="Panel" type="Panel" parent="VOCAB" unique_id=1390720904]
+offset_top = -3.0
+offset_right = 232.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yvle0")
+
 [node name="NO_TOPICS" type="Label" parent="VOCAB" unique_id=336833720]
-custom_maximum_size = Vector2(230, -1)
-offset_right = 290.0
-offset_bottom = 31.0
+visible = false
+custom_maximum_size = Vector2(221, -1)
+offset_left = 7.0
+offset_top = 4.0
+offset_right = 221.0
+offset_bottom = 64.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
 theme_override_constants/line_spacing = 0
 theme_override_constants/shadow_offset_x = 1
@@ -958,9 +1006,12 @@ autowrap_mode = 3
 [node name="TOPIC_BTNS" type="Node2D" parent="VOCAB" unique_id=853530467]
 
 [node name="TOPIC_1" type="Button" parent="VOCAB/TOPIC_BTNS" unique_id=1545358027]
-offset_right = 85.0
-offset_bottom = 14.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 91.0
+offset_bottom = 18.0
 mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("15_qswva")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yvle0")
@@ -972,10 +1023,12 @@ text = "Topic A"
 alignment = 0
 
 [node name="TOPIC_2" type="Button" parent="VOCAB/TOPIC_BTNS" unique_id=1414573431]
-offset_top = 20.0
-offset_right = 85.0
-offset_bottom = 34.0
+offset_left = 6.0
+offset_top = 26.0
+offset_right = 91.0
+offset_bottom = 40.0
 mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("15_qswva")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yvle0")
@@ -987,10 +1040,12 @@ text = "Topic B"
 alignment = 0
 
 [node name="TOPIC_3" type="Button" parent="VOCAB/TOPIC_BTNS" unique_id=866093331]
-offset_top = 40.0
-offset_right = 85.0
-offset_bottom = 54.0
+offset_left = 6.0
+offset_top = 48.0
+offset_right = 91.0
+offset_bottom = 62.0
 mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("15_qswva")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yvle0")

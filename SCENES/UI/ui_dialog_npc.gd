@@ -170,7 +170,6 @@ func close_dialog():
 	if are_options_open:
 		anim_options.play('close')
 	await anim_player.animation_finished
-	are_options_open = false
 	Globals.set_can_pause(true)
 	current_content_id = ''
 	visible = false
@@ -227,15 +226,14 @@ func load_dialog_options():
 		anim_options.play('open')
 	else:
 		print('NOT opening options because they seem to be already open')
+		print('..: ?? ', $OPTIONS/OPTION1.visible, ' ', are_options_open)
 	await anim_options.animation_finished
-	are_options_open = true
 	setup_option_buttons(replies, false)
 	setup_dialog_mode_toggle()
 
 func dialog_option_selected(idx: int):
 	anim_options.play('close')
 	init_focus()
-	are_options_open = false
 	await anim_options.animation_finished
 	disable_option_buttons()
 	var current_dialog = dialog[current_dialog_key]
@@ -326,14 +324,18 @@ func setup_dialog_mode_toggle():
 
 func _on_btn_topic_toggle_pressed() -> void:
 	topic_mode_active = !topic_mode_active
+	print('_on_btn_topic_toggle_pressed ', topic_mode_active)
 	config_topic_mode()
 
 func config_topic_mode():
 	if (topic_mode_active):
+		print('config_topic_mode active')
 		set_up_vocab()
 		$OPTIONS.visible = false
+		are_options_open = false
 		$VOCAB.visible = true
 	else:
+		print('config_topic_mode inactive')
 		$OPTIONS.visible = true
 		$VOCAB.visible = false
 	
@@ -369,13 +371,17 @@ func _on_topic_pressed(which: int) -> void:
 		current_dialog_key = keys[i]
 		if (!dialog.has(current_dialog_key)):
 			current_dialog_key = 'unknown'
-
-		topic_mode_active = false
-		config_topic_mode()
-
 		anim_options.play('RESET')
 		init_focus()
-		are_options_open = false
 		await anim_options.animation_finished
-		disable_option_buttons()
 		npc_speech_start()
+		print('topic_pressed ', current_dialog_key)
+		_on_btn_topic_toggle_pressed()
+
+func options_anim_open_complete():
+	print('OPTIONS OPEN')
+	are_options_open=true
+
+func options_anim_close_complete():
+	print('OPTIONS CLOSED')
+	are_options_open=false

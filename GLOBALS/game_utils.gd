@@ -11,6 +11,7 @@ const Z_INDEX = {
 }
 
 const COLORS = {
+	# Hex Color: #137886
 	'PRIMARY': Color(0.075, 0.471, 0.525, 1.0),
 	'PRIMARY_75': Color(0.075, 0.471, 0.525, 0.75),
 	'PRIMARY_50': Color(0.075, 0.471, 0.525, 0.5),
