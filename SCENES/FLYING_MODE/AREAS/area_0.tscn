@@ -88,8 +88,9 @@ position = Vector2(100, 120)
 position = Vector2(739, 441)
 
 [node name="LandingPadOutpost" parent="." unique_id=417959632 instance=ExtResource("7_4wp2s")]
-position = Vector2(336, 216)
-npc_id = "test"
+position = Vector2(765, 184)
+npc_id = "test2"
+color_fill = Color(0.74509805, 0.4627451, 0.15686275, 1)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1258704555]
 color = Color(0.2, 0.2, 0.2, 1)

@@ -4,19 +4,124 @@ extends Control
 
 @onready var mouth = $"Face/MOUTH"
 @onready var mouth_open = $"Face/MOUTH_OPEN"
+@onready var head = $"Face/HEAD"
+@onready var nose = $"Face/NOSE"
+@onready var neck = $"Face/NECK"
 @onready var eye_l = $"Face/EYE_L"
 @onready var eye_r = $"Face/EYE_R"
 @onready var eye_l_iris = $"Face/EYE_L/EYE_L_IRIS"
 @onready var eye_r_iris = $"Face/EYE_R/EYE_R_IRIS"
-@onready var eye_l_lid = $"Face/EYE_L/EYE_L_LID"
-@onready var eye_r_lid = $"Face/EYE_R/EYE_R_LID"
+@onready var eye_l_lid = $"Face/EYE_L_LID"
+@onready var eye_r_lid = $"Face/EYE_R_LID"
 @onready var anim_options = $"OPTIONS/AnimationPlayerOptions"
+@onready var brow_l = $"Face/BROW_L"
+@onready var brow_r = $"Face/BROW_R"
+@onready var hair_back = $"Face/HAIR_BACK"
+@onready var hair_front = $"Face/HAIR_FRONT"
+@onready var torso = $"Face/TORSO"
+
 @onready var button_prev = $"SPEECH/BUTTON_PREV"
 @onready var button_next = $"SPEECH/BUTTON_NEXT"
+
 
 const DIALOG_MODES = {
 	DIALOG = 'dialog',
 	VOCAB = 'vocab'
+}
+
+const FLIP_SCALE_VALUES = {
+	true: - 1,
+	false: 1
+}
+
+const PORTRAIT_COLORS = {
+	SKIN_LIGHT = "e0d8d2",
+	SKIN_MEDIUM = "c9a281",
+	SKIN_DARK = "84674d",
+	SKIN_BLUE = "5b7fa6",
+	
+	EYES_BLUE = "a7b5f0",
+	EYES_GREEN = "63D691",
+	EYES_BROWN = "9e5318",
+	EYES_GREY = "cccccc",
+	EYES_PURPLE = "9e5318",
+
+	HAIR_BROWN = "9e5318",
+	HAIR_BLONDE = "eca943",
+	HAIR_DARK = "533709",
+	HAIR_GREY = "999999",
+	HAIR_BLUE = "49698c",
+	HAIR_GREEN = "2a9640",
+	HAIR_RED = "db3532",
+
+	GREEN = "2a9640",
+	RED = "db3532",
+	BLUE = "49698c",
+	WHITE = 'ffffff'
+}
+
+const HEAD_FRAME = {
+	DEFAULT = 0,
+	CHIN = 1,
+	JOWLS = 2
+}
+
+const TORSO_FRAME = {
+	BUTTON_DOWN = 1,
+	T_SHIRT = 2,
+	SPACE_SUIT = 3,
+}
+
+const HAIR_BACK_FRAME = {
+	SHORT_PART = 0,
+	LONG_BANGS = 1,
+	LONG_PART = 1,
+	LONG_PART_SIDE = 1,
+	TUFTS = 2,
+	SPIKES = 3,
+	THIN = 4,
+	BALD = 4
+}
+const HAIR_FRONT_FRAME = {
+	SHORT_PART = 6,
+	LONG_BANGS = 8,
+	LONG_PART = 7,
+	LONG_PART_SIDE = 6,
+	TUFTS = 10,
+	SPIKES = 4,
+	THIN = 10,
+	BALD = 4
+}
+
+const EYES_FRAME = {
+	DEFAULT = 0,
+	SAD = 1,
+	ANGRY = 2,
+	IRIS = 3,
+	LID = 4
+}
+
+
+const BROWS_FRAME = {
+	THICK = 0,
+	SHORT = 1,
+	THIN = 2,
+	GLAM = 3
+}
+
+const MOUTH_FRAME = {
+	OPEN = 0,
+	SMILE = 1,
+	FROWN = 2,
+	PURSE = 3,
+	SMIRK = 4
+}
+
+const NOSE_FRAME = {
+	DEFAULT = 0,
+	WIDE = 1,
+	NARROW = 2,
+	NOSTRILS = 3
 }
 
 var is_active = false
@@ -44,7 +149,7 @@ func init_focus():
 	$"CloseButton".grab_focus.call_deferred()
 
 func open_dialog_with_content(dialogType: String, contentId: String):
-	if (dialogType == GameUtils.DIALOG_TYPES.NPC):
+	if (dialogType == GameUtils.OUTPOST_TYPES.NPC):
 		visible = true
 		current_content_id = contentId
 		is_active = true
@@ -82,62 +187,73 @@ func init_npc():
 
 func init_portrait():
 	# Head
-		#Type
-		#Skin Color
+	head.frame = HEAD_FRAME.get(portrait.head.type, 0)
+	var skin_color = PORTRAIT_COLORS.get(portrait.head.color, PORTRAIT_COLORS['SKIN_LIGHT'])
+	head.modulate = Color(skin_color)
+	nose.modulate = Color(skin_color)
+	neck.modulate = Color(skin_color)
+
 	# Hair
-		# Back of hair
-			# Type
-			# Color
-		# Front of hair
-			# Type
-			# Color
+	var hair_color = PORTRAIT_COLORS.get(portrait.hair.color, PORTRAIT_COLORS['SKIN_LIGHT'])
+	hair_back.frame = HAIR_BACK_FRAME.get(portrait.hair.type, 0)
+	hair_front.frame = HAIR_FRONT_FRAME.get(portrait.hair.type, 0)
+	hair_back.modulate = Color(hair_color)
+	hair_front.modulate = Color(hair_color)
+	hair_front.scale.x = FLIP_SCALE_VALUES[portrait.hair.flip_h]
+	hair_back.scale.x = FLIP_SCALE_VALUES[portrait.hair.flip_h]
+
 	# Brows
-		# Type
-		# Flip H
-		# Color (use hair color)
+	brow_l.frame = BROWS_FRAME.get(portrait.brows.type, 0)
+	brow_r.frame = BROWS_FRAME.get(portrait.brows.type, 0)
+	brow_l.modulate = Color(hair_color)
+	brow_r.modulate = Color(hair_color)
+	brow_l.scale.x = FLIP_SCALE_VALUES[portrait.brows.flip_h]
+	brow_r.scale.x = FLIP_SCALE_VALUES[portrait.brows.flip_h]
+
+	# Torso
+	torso.frame = TORSO_FRAME.get(portrait.torso.type, 0)
+	torso.modulate = PORTRAIT_COLORS.get(portrait.torso.color, PORTRAIT_COLORS['GREEN'])
+
 	# Facial Hair
 		# Type
 		# Color (use hair color)
 	# Eyes
-	eye_l_lid.visible = false
-	eye_r_lid.visible = false
 
 	# First two eye sprites are reserved, bump 2 to +1
-	if portrait.eyes.type > 0:
-		eye_l.frame = portrait.eyes.type + 1
-		eye_r.frame = portrait.eyes.type + 1
-	else:
-		eye_l.frame = 0
-		eye_r.frame = 0
-	var eye_color = Color('bb0022') # Default if color lookup fails
-	if portrait.eyes.color in GameUtils.PORTRAIT_COLORS:
-		eye_color = Color(GameUtils.PORTRAIT_COLORS[portrait.eyes.color])
-	else:
-		print('ERROR: Missing color: ', portrait.eyes.color)
+
+	eye_l.frame = EYES_FRAME.get(portrait.eyes.type, 0)
+	eye_r.frame = EYES_FRAME.get(portrait.eyes.type, 0)
+	var eye_color = PORTRAIT_COLORS.get(portrait.eyes.color, 'bb0022')
 	eye_l_iris.modulate = eye_color
 	eye_r_iris.modulate = eye_color
-
+	eye_l_lid.visible = false
+	eye_r_lid.visible = false
+	
 	# Mouth
-		# Type
+	mouth.frame = MOUTH_FRAME.get(portrait.mouth.type, 1)
+
 	# Nose
-	var nose = $"Face/NOSE"
-	if portrait.nose.type > 0:
-		nose.frame = portrait.nose.type - 1
-	else:
-		nose.frame = 0
+	nose.frame = NOSE_FRAME.get(portrait.nose.type, 0)
+
 	# Facepaint
 		# Type
 		# Color
+
 	# Accessories
 		# Types (list)
+		# Scars, Eye Patch, mole
 
 func blink():
 	if (is_active):
 		await get_tree().create_timer(randf_range(0.5, 5.0)).timeout
+		eye_l.visible = false
+		eye_r.visible = false
 		eye_l_lid.visible = true
 		eye_r_lid.visible = true
 
 		await get_tree().create_timer(randf_range(0.1, 0.5)).timeout
+		eye_l.visible = true
+		eye_r.visible = true
 		eye_l_lid.visible = false
 		eye_r_lid.visible = false
 		if (is_active):
@@ -343,7 +459,7 @@ func set_up_vocab():
 	topics = Globals.stats.player.vocab
 	var keys = topics.keys()
 	var num_keys = keys.size()
-	for i in range(0, 3): 
+	for i in range(0, 3):
 		var j = i + 1
 		var btn = get_node_or_null("VOCAB/TOPIC_BTNS/TOPIC_%d" % j)
 		if (i < num_keys):
@@ -380,8 +496,8 @@ func _on_topic_pressed(which: int) -> void:
 
 func options_anim_open_complete():
 	print('OPTIONS OPEN')
-	are_options_open=true
+	are_options_open = true
 
 func options_anim_close_complete():
 	print('OPTIONS CLOSED')
-	are_options_open=false
+	are_options_open = false

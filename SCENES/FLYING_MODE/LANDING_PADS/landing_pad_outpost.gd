@@ -1,10 +1,26 @@
 class_name Outpost
 extends StaticBody2D
 
-@export var outpost_type = GameUtils.DIALOG_TYPES.NPC
+@export var outpost_type = GameUtils.OUTPOST_TYPES.NPC
 @export var npc_id = ''
+@export var color_fill:Color = Color.WHITE
 
 @onready var animation_player = $AnimationPlayer
+
+func _ready() -> void:
+	var display_house = $HOUSE
+	var display_garage = $GARAGE
+	display_house.visible = false
+	display_garage.visible = false
+	match outpost_type:
+		GameUtils.OUTPOST_TYPES.GARAGE:
+			display_garage.visible = true
+			$GARAGE/FILL.modulate = color_fill
+		GameUtils.OUTPOST_TYPES.NPC:
+			display_house.visible = true
+			$HOUSE/FILL.modulate = color_fill
+		_:
+			print("ERROR: Unknown outpost type. ", outpost_type)
 
 func _on_area_process_trigger_body_entered(body: Node2D) -> void:
 	if (GameUtils.is_player):

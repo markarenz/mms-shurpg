@@ -68,13 +68,13 @@
 	},
 	"unknown": {
 	  "text": [
-		"I don't know what you're talking about, sorry. Explore and talk to some other people.",
+        "I don't know what you're talking about, sorry. Explore and talk to some other people."
 	  ],
 	  "replies": [
 		{
 		  "text": "Ah, that's OK. I was just wondering.",
 		  "next": ""
-		},
+		}
 	  ]
 	},
 	"zanon": {

@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://cfs6wt73thxn2"]
 
 [ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialog_npc.gd" id="1_wio3x"]
-[ext_resource type="Texture2D" uid="uid://bdmwynfdrp6tm" path="res://SCENES/NPCs/faces_hair_back.png" id="2_bwkhe"]
-[ext_resource type="Texture2D" uid="uid://bj4f7awfgycqs" path="res://SCENES/NPCs/faces_hair_front.png" id="3_pt6eu"]
 [ext_resource type="Texture2D" uid="uid://dr23gkp6u5klx" path="res://close_button_hover.tres" id="3_qswva"]
-[ext_resource type="Texture2D" uid="uid://bfaao6aqc7qc4" path="res://SCENES/NPCs/faces_head.png" id="4_dnvo4"]
+[ext_resource type="Texture2D" uid="uid://blcyfy2hysnv1" path="res://SCENES/NPCs/face_sprite_hair.png" id="4_f2aep"]
 [ext_resource type="Texture2D" uid="uid://d1w0co41abrjv" path="res://SCENES/UI/buttons/buttons.png" id="4_qswva"]
 [ext_resource type="Texture2D" uid="uid://m0wro4jpof6f" path="res://SCENES/NPCs/faces_neck.png" id="6_st713"]
-[ext_resource type="Texture2D" uid="uid://yxe3jh2w32tq" path="res://SCENES/NPCs/faces_torso.png" id="8_0m8fo"]
+[ext_resource type="Texture2D" uid="uid://8ulmi26yko8m" path="res://SCENES/NPCs/face_sprite_heads.png" id="7_f2aep"]
 [ext_resource type="Texture2D" uid="uid://bqien1le1iv8p" path="res://SCENES/NPCs/face_sprite_brows.png" id="9_28fix"]
 [ext_resource type="Texture2D" uid="uid://ct0j3mwdco6iy" path="res://SCENES/NPCs/face_sprite_noses.png" id="11_28fix"]
+[ext_resource type="Texture2D" uid="uid://dl8b7y3cv6b6o" path="res://SCENES/NPCs/face_sprite_torsos.png" id="11_iqtpi"]
 [ext_resource type="Texture2D" uid="uid://dk7h4pje0n02q" path="res://SCENES/NPCs/face_sprite_eyes.png" id="11_st713"]
 [ext_resource type="PackedScene" uid="uid://b1jn8lf044y6" path="res://SCENES/UI/buttons/buton_caret.tscn" id="13_0m8fo"]
 [ext_resource type="Texture2D" uid="uid://dx8yl7am5nrn2" path="res://SCENES/UI/buttons/dialog_ui.png" id="13_iqtpi"]
@@ -658,17 +657,25 @@ texture_focused = ExtResource("3_qswva")
 [node name="Face" type="Node2D" parent="." unique_id=725070889]
 position = Vector2(-125, 120)
 
-[node name="FacesHairBack" type="Sprite2D" parent="Face" unique_id=1436265002]
+[node name="HAIR_BACK" type="Sprite2D" parent="Face" unique_id=1436265002]
 modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
-texture = ExtResource("2_bwkhe")
+position = Vector2(3, 1)
+texture = ExtResource("4_f2aep")
+hframes = 4
+vframes = 3
+frame = 1
 
-[node name="FacesNeck" type="Sprite2D" parent="Face" unique_id=920760136]
+[node name="NECK" type="Sprite2D" parent="Face" unique_id=920760136]
 modulate = Color(0.7, 0.5656, 0.44799998, 1)
 texture = ExtResource("6_st713")
 
-[node name="FacesHead" type="Sprite2D" parent="Face" unique_id=317118031]
+[node name="HEAD" type="Sprite2D" parent="Face" unique_id=192338920]
 modulate = Color(0.79, 0.63358, 0.5056, 1)
-texture = ExtResource("4_dnvo4")
+position = Vector2(3, -38)
+texture = ExtResource("7_f2aep")
+hframes = 2
+vframes = 2
+frame = 1
 
 [node name="MOUTH" type="Sprite2D" parent="Face" unique_id=1024446856]
 position = Vector2(3, 3)
@@ -686,9 +693,10 @@ vframes = 2
 
 [node name="NOSE" type="Sprite2D" parent="Face" unique_id=1801277365]
 modulate = Color(0.7882353, 0.63529414, 0.5058824, 1)
-position = Vector2(3, -27)
+position = Vector2(3, -25)
 texture = ExtResource("11_28fix")
 hframes = 2
+vframes = 2
 
 [node name="EYE_L" type="Sprite2D" parent="Face" unique_id=1429583836]
 position = Vector2(-19, -43)
@@ -702,14 +710,16 @@ modulate = Color(0.6563469, 0.70873415, 0.9425501, 1)
 texture = ExtResource("11_st713")
 hframes = 3
 vframes = 2
+frame = 3
 
-[node name="EYE_L_LID" type="Sprite2D" parent="Face/EYE_L" unique_id=1680207802]
+[node name="EYE_L_LID" type="Sprite2D" parent="Face" unique_id=1680207802]
 visible = false
 modulate = Color(0.73, 0.58984, 0.4672, 1)
+position = Vector2(-19, -43)
 texture = ExtResource("11_st713")
 hframes = 3
 vframes = 2
-frame = 1
+frame = 4
 
 [node name="EYE_R" type="Sprite2D" parent="Face" unique_id=2096430951]
 position = Vector2(23, -43)
@@ -724,39 +734,48 @@ modulate = Color(0.654902, 0.70980394, 0.9411765, 1)
 texture = ExtResource("11_st713")
 hframes = 3
 vframes = 2
+frame = 3
 
-[node name="EYE_R_LID" type="Sprite2D" parent="Face/EYE_R" unique_id=155545373]
+[node name="EYE_R_LID" type="Sprite2D" parent="Face" unique_id=155545373]
 visible = false
 modulate = Color(0.7294118, 0.5882353, 0.46666667, 1)
+position = Vector2(23, -43)
 texture = ExtResource("11_st713")
 flip_h = true
 hframes = 3
 vframes = 2
-frame = 1
+frame = 4
 
 [node name="BROW_L" type="Sprite2D" parent="Face" unique_id=1931277823]
 modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
-position = Vector2(-20, -60)
+position = Vector2(-20, -58)
 texture = ExtResource("9_28fix")
 hframes = 2
 vframes = 2
 
 [node name="BROW_R" type="Sprite2D" parent="Face" unique_id=191578742]
 modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
-position = Vector2(26, -60)
+position = Vector2(26, -58)
 rotation = 3.1415925
 scale = Vector2(1, -1)
 texture = ExtResource("9_28fix")
 hframes = 2
 vframes = 2
 
-[node name="FacesHairFront" type="Sprite2D" parent="Face" unique_id=539248299]
-modulate = Color(0.62078774, 0.32737815, 0.092562996, 1)
-texture = ExtResource("3_pt6eu")
+[node name="HAIR_FRONT" type="Sprite2D" parent="Face" unique_id=539248299]
+modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
+position = Vector2(3, 1)
+texture = ExtResource("4_f2aep")
+hframes = 4
+vframes = 3
+frame = 7
 
-[node name="FacesTorso" type="Sprite2D" parent="Face" unique_id=925362948]
-modulate = Color(0.59000003, 0.6583333, 1, 1)
-texture = ExtResource("8_0m8fo")
+[node name="TORSO" type="Sprite2D" parent="Face" unique_id=925362948]
+position = Vector2(4, 0)
+texture = ExtResource("11_iqtpi")
+hframes = 3
+vframes = 2
+frame = 3
 
 [node name="SPEECH" type="Panel" parent="." unique_id=211315780]
 layout_mode = 0
@@ -970,19 +989,11 @@ focus_previous = NodePath("")
 disabled = true
 text = "4"
 
-[node name="VOCAB_BUTTON" type="Node2D" parent="." unique_id=651052622]
-
-[node name="BTN_TOPIC_TOGGLE" parent="VOCAB_BUTTON" unique_id=583279370 instance=ExtResource("17_f2aep")]
-offset_left = 10.0
-offset_top = 7.0
-offset_right = 38.0
-offset_bottom = 24.0
-
 [node name="VOCAB" type="Node2D" parent="." unique_id=45124129]
 position = Vector2(12, 40)
 
 [node name="Panel" type="Panel" parent="VOCAB" unique_id=1390720904]
-offset_top = -3.0
+offset_top = -22.0
 offset_right = 232.0
 offset_bottom = 70.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_yvle0")
@@ -991,9 +1002,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_yvle0")
 visible = false
 custom_maximum_size = Vector2(221, -1)
 offset_left = 7.0
-offset_top = 4.0
-offset_right = 221.0
-offset_bottom = 64.0
+offset_top = -9.0
+offset_right = 228.0
+offset_bottom = 33.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
 theme_override_constants/line_spacing = 0
 theme_override_constants/shadow_offset_x = 1
@@ -1007,9 +1018,9 @@ autowrap_mode = 3
 
 [node name="TOPIC_1" type="Button" parent="VOCAB/TOPIC_BTNS" unique_id=1545358027]
 offset_left = 6.0
-offset_top = 4.0
+offset_top = -9.0
 offset_right = 91.0
-offset_bottom = 18.0
+offset_bottom = 5.0
 mouse_default_cursor_shape = 2
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("15_qswva")
@@ -1024,9 +1035,9 @@ alignment = 0
 
 [node name="TOPIC_2" type="Button" parent="VOCAB/TOPIC_BTNS" unique_id=1414573431]
 offset_left = 6.0
-offset_top = 26.0
+offset_top = 13.0
 offset_right = 91.0
-offset_bottom = 40.0
+offset_bottom = 27.0
 mouse_default_cursor_shape = 2
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("15_qswva")
@@ -1041,9 +1052,9 @@ alignment = 0
 
 [node name="TOPIC_3" type="Button" parent="VOCAB/TOPIC_BTNS" unique_id=866093331]
 offset_left = 6.0
-offset_top = 48.0
+offset_top = 35.0
 offset_right = 91.0
-offset_bottom = 62.0
+offset_bottom = 49.0
 mouse_default_cursor_shape = 2
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("15_qswva")
@@ -1055,6 +1066,14 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_t75tl")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_wlx4s")
 text = "Topic C"
 alignment = 0
+
+[node name="VOCAB_BUTTON" type="Node2D" parent="." unique_id=651052622]
+
+[node name="BTN_TOPIC_TOGGLE" parent="VOCAB_BUTTON" unique_id=583279370 instance=ExtResource("17_f2aep")]
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 38.0
+offset_bottom = 24.0
 
 [connection signal="button_up" from="CloseButton" to="." method="_on_close_button_button_up"]
 [connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

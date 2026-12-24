@@ -509,6 +509,7 @@ vframes = 4
 frame = 4
 
 [node name="Skyline" type="Sprite2D" parent="." unique_id=754297884]
+visible = false
 modulate = Color(1, 1, 1, 0.78431374)
 position = Vector2(-16, -4)
 texture = ExtResource("1_wn2pq")
@@ -531,13 +532,6 @@ hframes = 16
 vframes = 16
 frame = 33
 
-[node name="Skyline_4" type="Sprite2D" parent="Skyline" unique_id=577606523]
-position = Vector2(16, 0)
-texture = ExtResource("1_wn2pq")
-hframes = 16
-vframes = 16
-frame = 34
-
 [node name="Skyline_5" type="Sprite2D" parent="Skyline" unique_id=1747345532]
 position = Vector2(23, -6)
 rotation = 3.1415925
@@ -555,6 +549,50 @@ texture = ExtResource("1_wn2pq")
 hframes = 16
 vframes = 16
 frame = 33
+
+[node name="HOUSE" type="Node2D" parent="." unique_id=1689490081]
+visible = false
+position = Vector2(0, -16)
+
+[node name="FILL" type="Polygon2D" parent="HOUSE" unique_id=1657986485]
+color = Color(0.34147647, 0.48558956, 0.5605392, 1)
+polygon = PackedVector2Array(-19, 16, 19, 16, 19, 5, 17, 5, 16, -5, 4, -5, 4, -11, -19, -1)
+
+[node name="BOT" type="Sprite2D" parent="HOUSE" unique_id=577606523]
+z_index = -1
+position = Vector2(11, -7)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 34
+
+[node name="HOUSE_SPRITE" type="Sprite2D" parent="HOUSE" unique_id=1367303988]
+texture = ExtResource("1_wn2pq")
+hframes = 2
+vframes = 4
+frame = 4
+
+[node name="GARAGE" type="Node2D" parent="." unique_id=2046548395]
+position = Vector2(0, -16)
+
+[node name="FILL" type="Polygon2D" parent="GARAGE" unique_id=1203104171]
+color = Color(0.7434876, 0.46345234, 0.15558416, 1)
+polygon = PackedVector2Array(-25, 16, 25, 16, 25, 4, 11, 4, 10, -4, -10, -3, -10, 4, -25, 5)
+
+[node name="BOT" type="Sprite2D" parent="GARAGE" unique_id=1767722272]
+visible = false
+z_index = -1
+position = Vector2(11, -7)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 34
+
+[node name="HOUSE_SPRITE" type="Sprite2D" parent="GARAGE" unique_id=1825540603]
+texture = ExtResource("1_wn2pq")
+hframes = 2
+vframes = 4
+frame = 6
 
 [node name="Spot" type="Sprite2D" parent="." unique_id=842900463]
 modulate = Color(1, 1, 1, 0)
