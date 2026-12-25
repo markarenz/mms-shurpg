@@ -25,8 +25,8 @@ extends Control
 @onready var button_next = $"SPEECH/BUTTON_NEXT"
 
 
-const DIALOG_MODES = {
-	DIALOG = 'dialog',
+const DIALOGUE_MODES = {
+	DIALOGUE = 'dialogue',
 	VOCAB = 'vocab'
 }
 
@@ -104,7 +104,6 @@ const EYES_FRAME = {
 	LID = 4
 }
 
-
 const BROWS_FRAME = {
 	THICK = 0,
 	SHORT = 1,
@@ -134,18 +133,17 @@ const EXTRAS_FRAME = {
 	BLUSH = 4
 }
 
-
 var is_active = false
 var is_speaking = false
-var dialog_page = 0
-var dialog_page_max = 0
+var dialogue_page = 0
+var dialogue_page_max = 0
 var greeting_key = ''
 var flag_checks = []
 var are_options_open = false
 var current_content_id: String
-var current_dialog_key: String
+var current_dialogue_key: String
 var portrait = {}
-var dialog = {}
+var dialogue = {}
 var topic_mode_active = false
 var topics = {}
 
@@ -173,12 +171,12 @@ func open_dialog_with_content(dialogType: String, contentId: String):
 		post_init_npc()
 
 func post_init_npc():
-	init_dialog()
+	init_dialogue()
 
 func init_npc():
 	var file_path = 'res://SCENES/NPCs/data/' + current_content_id + '.json'
 	if not FileAccess.file_exists(file_path):
-		push_error("Dialog file not found: " + file_path)
+		push_error("Dialogue file not found: " + file_path)
 		return
 
 	var file := FileAccess.open(file_path, FileAccess.READ)
@@ -188,7 +186,7 @@ func init_npc():
 	var error := json.parse(json_text)
 	if error == OK and json.data is Dictionary:
 		portrait = json.data.portrait
-		dialog = json.data.dialog
+		dialogue = json.data.dialogue
 		flag_checks = json.data.flag_checks
 	else:
 		push_error("JSON Parse Error: %s at line %d" % [json.get_error_message(), json.get_error_line()])
@@ -282,7 +280,7 @@ func speak(iterations: int):
 			speak_complete()
 
 func speak_complete():
-	if (dialog_page >= dialog_page_max):
+	if (dialogue_page >= dialogue_page_max):
 		load_dialog_options()
 
 func _on_close_button_button_up() -> void:
@@ -299,12 +297,12 @@ func close_dialog():
 	is_active = false
 	get_tree().paused = false
 
-func init_dialog():
+func init_dialogue():
 	#We can use Globals to track changes to greetings via flags, etc.
 	# Every NPC starts with a default greeting of greeting_1
 	greeting_key = GameUtils.DEFAULT_GREETING_KEY
 	process_flag_checks()
-	current_dialog_key = greeting_key
+	current_dialogue_key = greeting_key
 	npc_speech_start()
 
 func process_flag_checks():
@@ -340,16 +338,15 @@ func setup_option_buttons(replies, only_visible: bool):
 				option_button.disabled = true
 	
 func load_dialog_options():
-	var dialog_obj = dialog[current_dialog_key]
-	var replies = dialog_obj.replies
+	var dialogue_obj = dialogue[current_dialogue_key]
+	var replies = dialogue_obj.replies
 	setup_option_buttons(replies, true)
 	$"OPTIONS/OPTION1".grab_focus.call_deferred()
 	# Don't openthis if it's already open
 	if (!are_options_open):
 		anim_options.play('open')
 	else:
-		print('NOT opening options because they seem to be already open')
-		print('..: ?? ', $OPTIONS/OPTION1.visible, ' ', are_options_open)
+		print('WARN: NOT opening options because they seem to be already open')
 	await anim_options.animation_finished
 	setup_option_buttons(replies, false)
 	setup_dialog_mode_toggle()
@@ -359,15 +356,15 @@ func dialog_option_selected(idx: int):
 	init_focus()
 	await anim_options.animation_finished
 	disable_option_buttons()
-	var current_dialog = dialog[current_dialog_key]
-	var next_dialog_key = current_dialog.replies[idx].next
+	var current_dialogue = dialogue[current_dialogue_key]
+	var next_dialog_key = current_dialogue.replies[idx].next
 	if (next_dialog_key == ''):
 		next_dialog_key = greeting_key
 	else:
-		if (next_dialog_key not in dialog):
-			print('ERROR: Dialog Key missing: ', next_dialog_key)
+		if (next_dialog_key not in dialogue):
+			print('ERROR: Dialogue Key missing: ', next_dialog_key)
 			next_dialog_key = GameUtils.DEFAULT_GREETING_KEY
-	current_dialog_key = next_dialog_key
+	current_dialogue_key = next_dialog_key
 	npc_speech_start()
 
 func npc_speech_start():
@@ -375,8 +372,8 @@ func npc_speech_start():
 	button_next.visible = false
 	button_prev.disabled = true
 	button_next.disabled = true
-	dialog_page = 0
-	dialog_page_max = dialog[current_dialog_key].text.size() - 1
+	dialogue_page = 0
+	dialogue_page_max = dialogue[current_dialogue_key].text.size() - 1
 	npc_speech()
 
 func set_speech_text(new_text: String, animate: bool):
@@ -393,15 +390,15 @@ func process_dialog_text(text: String) -> String:
 	return regex.sub(text, '[url="$1"][color=#25a8ba][b]$1[/b][/color][/url]', true)
 
 func npc_speech():
-	var current_dialog = dialog[current_dialog_key]
-	set_speech_text(current_dialog.text[dialog_page], true)
-	var length_text = current_dialog.text[dialog_page].length()
+	var current_dialogue = dialogue[current_dialogue_key]
+	set_speech_text(current_dialogue.text[dialogue_page], true)
+	var length_text = current_dialogue.text[dialogue_page].length()
 	var spech_iterations = floori(length_text / 20)
 	$SPEECH/ANIM_LIGHTS.play('start')
 	speak(spech_iterations)
 
 func set_up_next_prev_buttons():
-	if (dialog_page > 0):
+	if (dialogue_page > 0):
 		button_prev.visible = true
 		button_prev.disabled = false
 	else:
@@ -409,7 +406,7 @@ func set_up_next_prev_buttons():
 			button_next.grab_focus()
 		button_prev.visible = false
 		button_prev.disabled = true
-	if (dialog_page < dialog_page_max):
+	if (dialogue_page < dialogue_page_max):
 		button_next.visible = true
 		button_next.disabled = false
 	else:
@@ -428,13 +425,13 @@ func _on_option_4_pressed() -> void:
 	dialog_option_selected(3)
 
 func _on_buton_next_pressed() -> void:
-	if (dialog_page < dialog_page_max):
-		dialog_page += 1
+	if (dialogue_page < dialogue_page_max):
+		dialogue_page += 1
 		npc_speech()
 
 func _on_buton_prev_pressed() -> void:
-	if (dialog_page > 0):
-		dialog_page -= 1
+	if (dialogue_page > 0):
+		dialogue_page -= 1
 		npc_speech()
 
 
@@ -447,18 +444,15 @@ func setup_dialog_mode_toggle():
 
 func _on_btn_topic_toggle_pressed() -> void:
 	topic_mode_active = !topic_mode_active
-	print('_on_btn_topic_toggle_pressed ', topic_mode_active)
 	config_topic_mode()
 
 func config_topic_mode():
 	if (topic_mode_active):
-		print('config_topic_mode active')
 		set_up_vocab()
 		$OPTIONS.visible = false
 		are_options_open = false
 		$VOCAB.visible = true
 	else:
-		print('config_topic_mode inactive')
 		$OPTIONS.visible = true
 		$VOCAB.visible = false
 	
@@ -491,20 +485,17 @@ func _on_topic_pressed(which: int) -> void:
 	var i = which - 1;
 	var keys = topics.keys()
 	if (i < keys.size()):
-		current_dialog_key = keys[i]
-		if (!dialog.has(current_dialog_key)):
-			current_dialog_key = 'unknown'
+		current_dialogue_key = keys[i]
+		if (!dialogue.has(current_dialogue_key)):
+			current_dialogue_key = 'unknown'
 		anim_options.play('RESET')
 		init_focus()
 		await anim_options.animation_finished
 		npc_speech_start()
-		print('topic_pressed ', current_dialog_key)
 		_on_btn_topic_toggle_pressed()
 
 func options_anim_open_complete():
-	print('OPTIONS OPEN')
 	are_options_open = true
 
 func options_anim_close_complete():
-	print('OPTIONS CLOSED')
 	are_options_open = false

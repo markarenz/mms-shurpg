@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dhtmsfvjsj3k6"]
 
-[ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialog.gd" id="1_7mi2d"]
+[ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialogue_npc.gd" id="1_7mi2d"]
 
 [node name="UiDialog" type="Control" unique_id=1850727080]
 layout_mode = 3
@@ -22,7 +22,7 @@ offset_left = -158.0
 offset_top = -85.0
 offset_right = -51.0
 offset_bottom = -62.0
-text = "DIALOG TEMP"
+	text = "DIALOGUE TEMP"
 
 [node name="CloseButton" type="Button" parent="." unique_id=1443010667]
 process_mode = 3

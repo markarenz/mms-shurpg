@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://3inholdgtygt" path="res://SCENES/FLYING_MODE/PLAYER/sprites_player.png" id="1_egxbq"]
 [ext_resource type="Script" uid="uid://bdjxcpmll2txk" path="res://SCENES/FLYING_MODE/BULLET/bullet.gd" id="1_nhdtd"]
-[ext_resource type="Material" uid="uid://cbb4sc8sxei40" path="res://material_unshaded.tres" id="2_thenr"]
+[ext_resource type="Material" uid="uid://cbb4sc8sxei40" path="res://SCENES/MAIN/material_unshaded.tres" id="2_thenr"]
 
 [sub_resource type="Gradient" id="Gradient_nhdtd"]
 offsets = PackedFloat32Array(0.22781065, 0.60946745, 0.964497)

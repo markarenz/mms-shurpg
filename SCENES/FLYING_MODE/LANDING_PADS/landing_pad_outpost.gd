@@ -3,7 +3,7 @@ extends StaticBody2D
 
 @export var outpost_type = GameUtils.OUTPOST_TYPES.NPC
 @export var npc_id = ''
-@export var color_fill:Color = Color.WHITE
+@export var color_fill: Color = Color.WHITE
 
 @onready var animation_player = $AnimationPlayer
 

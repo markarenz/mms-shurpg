@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://coderxa2qq71i"]
 
-[ext_resource type="TileSet" uid="uid://djtxpc101iqgx" path="res://tileset_main.tres" id="1_1n522"]
+[ext_resource type="TileSet" uid="uid://djtxpc101iqgx" path="res://SCENES/FLYING_MODE/AREAS/tileset_main.tres" id="1_1n522"]
 [ext_resource type="Script" uid="uid://r3y3kuuyb1hy" path="res://SCENES/FLYING_MODE/AREAS/flying_area.gd" id="1_f0n18"]
-[ext_resource type="TileSet" uid="uid://bybadtl3u3qf2" path="res://tileset_overlay.tres" id="1_g2euh"]
+[ext_resource type="TileSet" uid="uid://bybadtl3u3qf2" path="res://SCENES/FLYING_MODE/AREAS/tileset_overlay.tres" id="1_g2euh"]
 [ext_resource type="PackedScene" uid="uid://cigr8acvfbuoo" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pad_health.tscn" id="3_4dip7"]
 [ext_resource type="PackedScene" uid="uid://dvo2mou7rxxwg" path="res://SCENES/FLYING_MODE/LANDING_PADS/transporter_chute.tscn" id="4_p7ys5"]
 [ext_resource type="PackedScene" uid="uid://c6w2e2y2vosln" path="res://SCENES/FLYING_MODE/OBJECTS/asteroid_spawner.tscn" id="5_iodey"]
@@ -93,4 +93,4 @@ npc_id = "test2"
 color_fill = Color(0.74509805, 0.4627451, 0.15686275, 1)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1258704555]
-color = Color(0.2, 0.2, 0.2, 1)
+color = Color(0.4, 0.4, 0.4, 1)

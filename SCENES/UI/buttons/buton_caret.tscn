@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1jn8lf044y6"]
 
-[ext_resource type="Texture2D" uid="uid://cdqg5gg63yf5j" path="res://next_button_normal.tres" id="1_ihyfk"]
-[ext_resource type="Texture2D" uid="uid://dhpn8neqsagqi" path="res://next_button_pressed.tres" id="2_dxoj4"]
+[ext_resource type="Texture2D" uid="uid://cdqg5gg63yf5j" path="res://SCENES/UI/next_button_normal.tres" id="1_ihyfk"]
+[ext_resource type="Texture2D" uid="uid://dhpn8neqsagqi" path="res://SCENES/UI/next_button_pressed.tres" id="2_dxoj4"]
 
 [node name="BUTON_NEXT" type="TextureButton" unique_id=412911806]
 offset_right = 16.0

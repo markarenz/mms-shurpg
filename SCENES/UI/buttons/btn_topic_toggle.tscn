@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c75xwqe7u0ld"]
 
-[ext_resource type="Texture2D" uid="uid://74wd345j8h2o" path="res://dialog_topic_toggle_off.tres" id="1_gsso2"]
-[ext_resource type="Texture2D" uid="uid://bk0ao2oxbycna" path="res://dialog_topic_toggle_on.tres" id="2_o5rda"]
-[ext_resource type="Texture2D" uid="uid://c5y1euat1b7jc" path="res://SCENES/UI/buttons/dialog-mode-1.png" id="3_rgvnm"]
+[ext_resource type="Texture2D" uid="uid://74wd345j8h2o" path="res://SCENES/UI/dialogue_topic_toggle_off.tres" id="1_gsso2"]
+[ext_resource type="Texture2D" uid="uid://bk0ao2oxbycna" path="res://SCENES/UI/dialogue_topic_toggle_on.tres" id="2_o5rda"]
+[ext_resource type="Texture2D" uid="uid://c5y1euat1b7jc" path="res://SCENES/UI/buttons/dialogue-mode-1.png" id="3_rgvnm"]
 [ext_resource type="Script" uid="uid://c6jjafheoy25b" path="res://SCENES/UI/buttons/btn_topic_toggle.gd" id="4_o5rda"]
 [ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="4_ud77s"]
 [ext_resource type="Texture2D" uid="uid://lw1jtjc438en" path="res://SCENES/FLYING_MODE/PLAYER/light_64.png" id="6_rgvnm"]

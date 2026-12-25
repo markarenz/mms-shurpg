@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://jlniayukdgip" path="res://SCENES/MAIN/tiles_01.png" id="1_f0dh0"]
 [ext_resource type="Script" uid="uid://r3y3kuuyb1hy" path="res://SCENES/FLYING_MODE/AREAS/flying_area.gd" id="1_tdjh0"]
-[ext_resource type="TileSet" uid="uid://djtxpc101iqgx" path="res://tileset_main.tres" id="2_tdjh0"]
+[ext_resource type="TileSet" uid="uid://djtxpc101iqgx" path="res://SCENES/FLYING_MODE/AREAS/tileset_main.tres" id="2_tdjh0"]
 [ext_resource type="PackedScene" uid="uid://c6w2e2y2vosln" path="res://SCENES/FLYING_MODE/OBJECTS/asteroid_spawner.tscn" id="3_nscb4"]
 [ext_resource type="PackedScene" uid="uid://dvo2mou7rxxwg" path="res://SCENES/FLYING_MODE/LANDING_PADS/transporter_chute.tscn" id="4_dykke"]
 

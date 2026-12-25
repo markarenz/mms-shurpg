@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://c3n86iwxf2nu4" path="res://SCENES/FLYING_MODE/PLAYER/player.gd" id="1_jp7ms"]
 [ext_resource type="Texture2D" uid="uid://3inholdgtygt" path="res://SCENES/FLYING_MODE/PLAYER/sprites_player.png" id="2_b63ls"]
 [ext_resource type="PackedScene" uid="uid://bbqhn8smlvrb" path="res://SCENES/FLYING_MODE/PLAYER/hurt.tscn" id="2_clw41"]
-[ext_resource type="Texture2D" uid="uid://c8hmgopcu5h61" path="res://light_64_beam.png" id="2_xyp8d"]
-[ext_resource type="Material" uid="uid://cbb4sc8sxei40" path="res://material_unshaded.tres" id="5_xyp8d"]
+[ext_resource type="Texture2D" uid="uid://c8hmgopcu5h61" path="res://SCENES/FLYING_MODE/PLAYER/light_64_beam-2.png" id="2_xyp8d"]
+[ext_resource type="Material" uid="uid://cbb4sc8sxei40" path="res://SCENES/MAIN/material_unshaded.tres" id="5_xyp8d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yvle0"]
 size = Vector2(12, 6)

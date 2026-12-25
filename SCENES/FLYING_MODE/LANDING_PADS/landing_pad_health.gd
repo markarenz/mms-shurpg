@@ -11,7 +11,7 @@ func run_process() -> void:
 	if is_active:
 		$AnimationPlayer.play('process')
 
-		# TODO: REMOVE, THIS IS JUST FOR TESTING DIALOG FLAGS
+		# TODO: REMOVE, THIS IS JUST FOR TESTING DIALOGUE FLAGS
 		Globals.set_flag("some_flag", true)
 
 		await $AnimationPlayer.animation_finished

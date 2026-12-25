@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b2le4avy845tm"]
 
 [ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="1_5eymt"]
-[ext_resource type="StyleBox" uid="uid://bpfbm145qv1ty" path="res://dialog_option_button_empty_style.tres" id="2_gdscf"]
-[ext_resource type="Script" uid="uid://cl11nnwq0uxw3" path="res://SCENES/UI/buttons/dialog_option_button.gd" id="3_gdscf"]
+[ext_resource type="StyleBox" uid="uid://bpfbm145qv1ty" path="res://SCENES/UI/dialogue_option_button_empty_style.tres" id="2_ym00k"]
+[ext_resource type="Script" uid="uid://cl11nnwq0uxw3" path="res://SCENES/UI/buttons/dialogue_option_button.gd" id="3_ym00k"]
 
 [sub_resource type="Theme" id="Theme_0m8fo"]
 
@@ -156,17 +156,17 @@ theme_override_constants/outline_size = 1
 theme_override_constants/line_spacing = -2
 theme_override_fonts/font = ExtResource("1_5eymt")
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = ExtResource("2_gdscf")
-theme_override_styles/pressed = ExtResource("2_gdscf")
-theme_override_styles/hover = ExtResource("2_gdscf")
-theme_override_styles/disabled = ExtResource("2_gdscf")
-theme_override_styles/focus = ExtResource("2_gdscf")
+theme_override_styles/normal = ExtResource("2_ym00k")
+theme_override_styles/pressed = ExtResource("2_ym00k")
+theme_override_styles/hover = ExtResource("2_ym00k")
+theme_override_styles/disabled = ExtResource("2_ym00k")
+theme_override_styles/focus = ExtResource("2_ym00k")
 text = "Option 1 Option 1 Option 1 Option 1 Option 1 Option 1 Option 1 Option 1 Option 1"
 alignment = 0
 text_overrun_behavior = 6
 autowrap_mode = 3
 clip_text = true
-script = ExtResource("3_gdscf")
+script = ExtResource("3_ym00k")
 
 [node name="LINE" type="ColorRect" parent="." unique_id=2057010995]
 layout_mode = 0

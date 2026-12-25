@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://cfs6wt73thxn2"]
 
-[ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialog_npc.gd" id="1_wio3x"]
-[ext_resource type="Texture2D" uid="uid://dr23gkp6u5klx" path="res://close_button_hover.tres" id="3_qswva"]
-[ext_resource type="Texture2D" uid="uid://blcyfy2hysnv1" path="res://SCENES/NPCs/face_sprite_hair.png" id="4_f2aep"]
-[ext_resource type="Texture2D" uid="uid://d1w0co41abrjv" path="res://SCENES/UI/buttons/buttons.png" id="4_qswva"]
-[ext_resource type="Texture2D" uid="uid://m0wro4jpof6f" path="res://SCENES/NPCs/faces_neck.png" id="6_st713"]
-[ext_resource type="Texture2D" uid="uid://8ulmi26yko8m" path="res://SCENES/NPCs/face_sprite_heads.png" id="7_f2aep"]
-[ext_resource type="Texture2D" uid="uid://bqien1le1iv8p" path="res://SCENES/NPCs/face_sprite_brows.png" id="9_28fix"]
-[ext_resource type="Texture2D" uid="uid://ct0j3mwdco6iy" path="res://SCENES/NPCs/face_sprite_noses.png" id="11_28fix"]
-[ext_resource type="Texture2D" uid="uid://b6wjdwtggjdf3" path="res://SCENES/NPCs/face_sprite_extras.png" id="11_f2aep"]
-[ext_resource type="Texture2D" uid="uid://dl8b7y3cv6b6o" path="res://SCENES/NPCs/face_sprite_torsos.png" id="11_iqtpi"]
-[ext_resource type="Texture2D" uid="uid://dk7h4pje0n02q" path="res://SCENES/NPCs/face_sprite_eyes.png" id="11_st713"]
-[ext_resource type="PackedScene" uid="uid://b1jn8lf044y6" path="res://SCENES/UI/buttons/buton_caret.tscn" id="13_0m8fo"]
-[ext_resource type="Texture2D" uid="uid://dx8yl7am5nrn2" path="res://SCENES/UI/buttons/dialog_ui.png" id="13_iqtpi"]
-[ext_resource type="Texture2D" uid="uid://bvhjqdvvubp65" path="res://SCENES/NPCs/face_sprite_mouths.png" id="13_qswva"]
-[ext_resource type="PackedScene" uid="uid://b2le4avy845tm" path="res://SCENES/UI/buttons/dialog_option_button.tscn" id="14_qswva"]
-[ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="15_qswva"]
-[ext_resource type="PackedScene" uid="uid://c75xwqe7u0ld" path="res://SCENES/UI/buttons/btn_topic_toggle.tscn" id="17_f2aep"]
+[ext_resource type="Script" uid="uid://coyv4bu52pj4y" path="res://SCENES/UI/ui_dialogue_npc.gd" id="1_w3cat"]
+[ext_resource type="Texture2D" uid="uid://d1w0co41abrjv" path="res://SCENES/UI/buttons/buttons.png" id="2_3vg18"]
+[ext_resource type="Texture2D" uid="uid://dr23gkp6u5klx" path="res://SCENES/UI/close_button_hover.tres" id="3_3gt0l"]
+[ext_resource type="Texture2D" uid="uid://blcyfy2hysnv1" path="res://SCENES/NPCs/face_sprite_hair.png" id="4_dy2rr"]
+[ext_resource type="Texture2D" uid="uid://m0wro4jpof6f" path="res://SCENES/NPCs/faces_neck.png" id="5_aorc7"]
+[ext_resource type="Texture2D" uid="uid://8ulmi26yko8m" path="res://SCENES/NPCs/face_sprite_heads.png" id="6_6t1dx"]
+[ext_resource type="Texture2D" uid="uid://bvhjqdvvubp65" path="res://SCENES/NPCs/face_sprite_mouths.png" id="7_8a4iq"]
+[ext_resource type="Texture2D" uid="uid://ct0j3mwdco6iy" path="res://SCENES/NPCs/face_sprite_noses.png" id="8_0noia"]
+[ext_resource type="Texture2D" uid="uid://dk7h4pje0n02q" path="res://SCENES/NPCs/face_sprite_eyes.png" id="9_xbowj"]
+[ext_resource type="Texture2D" uid="uid://bqien1le1iv8p" path="res://SCENES/NPCs/face_sprite_brows.png" id="10_r6ror"]
+[ext_resource type="Texture2D" uid="uid://b6wjdwtggjdf3" path="res://SCENES/NPCs/face_sprite_extras.png" id="11_lall4"]
+[ext_resource type="Texture2D" uid="uid://dl8b7y3cv6b6o" path="res://SCENES/NPCs/face_sprite_torsos.png" id="12_c2p78"]
+[ext_resource type="Texture2D" uid="uid://dx8yl7am5nrn2" path="res://SCENES/UI/buttons/dialogue_ui.png" id="13_w3cat"]
+[ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="14_ypcsf"]
+[ext_resource type="PackedScene" uid="uid://b1jn8lf044y6" path="res://SCENES/UI/buttons/buton_caret.tscn" id="15_pnaeo"]
+[ext_resource type="PackedScene" uid="uid://b2le4avy845tm" path="res://SCENES/UI/buttons/dialog_option_button.tscn" id="16_hegdm"]
+[ext_resource type="PackedScene" uid="uid://c75xwqe7u0ld" path="res://SCENES/UI/buttons/btn_topic_toggle.tscn" id="17_shjrd"]
 
 [sub_resource type="Animation" id="Animation_qswva"]
 length = 0.001
@@ -225,11 +225,11 @@ fill_from = Vector2(0, 0.09615385)
 fill_to = Vector2(0, 0.7777778)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7v618"]
-atlas = ExtResource("4_qswva")
+atlas = ExtResource("2_3vg18")
 region = Rect2(0, 0, 17, 17)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0m8fo"]
-atlas = ExtResource("4_qswva")
+atlas = ExtResource("2_3vg18")
 region = Rect2(32, 0, 17, 17)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13hut"]
@@ -625,12 +625,12 @@ corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wlx4s"]
 
-[node name="UiDialogNPC" type="Control" unique_id=1850727080]
+[node name="UiDialogueNPC" type="Control" unique_id=1850727080]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("1_wio3x")
+script = ExtResource("1_w3cat")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1824931286]
 libraries/ = SubResource("AnimationLibrary_qswva")
@@ -652,8 +652,8 @@ offset_bottom = 28.0
 mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_7v618")
 texture_pressed = SubResource("AtlasTexture_0m8fo")
-texture_hover = ExtResource("3_qswva")
-texture_focused = ExtResource("3_qswva")
+texture_hover = ExtResource("3_3gt0l")
+texture_focused = ExtResource("3_3gt0l")
 
 [node name="Face" type="Node2D" parent="." unique_id=725070889]
 position = Vector2(-125, 120)
@@ -661,25 +661,25 @@ position = Vector2(-125, 120)
 [node name="HAIR_BACK" type="Sprite2D" parent="Face" unique_id=1436265002]
 modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
 position = Vector2(3, 1)
-texture = ExtResource("4_f2aep")
+texture = ExtResource("4_dy2rr")
 hframes = 4
 vframes = 3
 
 [node name="NECK" type="Sprite2D" parent="Face" unique_id=920760136]
 modulate = Color(0.7, 0.5656, 0.44799998, 1)
-texture = ExtResource("6_st713")
+texture = ExtResource("5_aorc7")
 
 [node name="HEAD" type="Sprite2D" parent="Face" unique_id=192338920]
 modulate = Color(0.79, 0.63358, 0.5056, 1)
 position = Vector2(3, -38)
-texture = ExtResource("7_f2aep")
+texture = ExtResource("6_6t1dx")
 hframes = 2
 vframes = 2
 frame = 1
 
 [node name="MOUTH" type="Sprite2D" parent="Face" unique_id=1024446856]
 position = Vector2(3, 3)
-texture = ExtResource("13_qswva")
+texture = ExtResource("7_8a4iq")
 hframes = 3
 vframes = 2
 frame = 1
@@ -687,27 +687,27 @@ frame = 1
 [node name="MOUTH_OPEN" type="Sprite2D" parent="Face" unique_id=788935364]
 visible = false
 position = Vector2(3, 3)
-texture = ExtResource("13_qswva")
+texture = ExtResource("7_8a4iq")
 hframes = 3
 vframes = 2
 
 [node name="NOSE" type="Sprite2D" parent="Face" unique_id=1801277365]
 modulate = Color(0.79, 0.63831997, 0.5056, 1)
 position = Vector2(3, -23)
-texture = ExtResource("11_28fix")
+texture = ExtResource("8_0noia")
 hframes = 2
 vframes = 2
 
 [node name="EYE_L" type="Sprite2D" parent="Face" unique_id=1429583836]
 position = Vector2(-19, -43)
-texture = ExtResource("11_st713")
+texture = ExtResource("9_xbowj")
 hframes = 3
 vframes = 2
 frame = 2
 
 [node name="EYE_L_IRIS" type="Sprite2D" parent="Face/EYE_L" unique_id=2015187058]
 modulate = Color(0.6563469, 0.70873415, 0.9425501, 1)
-texture = ExtResource("11_st713")
+texture = ExtResource("9_xbowj")
 hframes = 3
 vframes = 2
 frame = 3
@@ -716,14 +716,14 @@ frame = 3
 visible = false
 modulate = Color(0.73, 0.58984, 0.4672, 1)
 position = Vector2(-19, -43)
-texture = ExtResource("11_st713")
+texture = ExtResource("9_xbowj")
 hframes = 3
 vframes = 2
 frame = 4
 
 [node name="EYE_R" type="Sprite2D" parent="Face" unique_id=2096430951]
 position = Vector2(23, -43)
-texture = ExtResource("11_st713")
+texture = ExtResource("9_xbowj")
 flip_h = true
 hframes = 3
 vframes = 2
@@ -731,7 +731,7 @@ frame = 2
 
 [node name="EYE_R_IRIS" type="Sprite2D" parent="Face/EYE_R" unique_id=1575391695]
 modulate = Color(0.654902, 0.70980394, 0.9411765, 1)
-texture = ExtResource("11_st713")
+texture = ExtResource("9_xbowj")
 hframes = 3
 vframes = 2
 frame = 3
@@ -740,7 +740,7 @@ frame = 3
 visible = false
 modulate = Color(0.7294118, 0.5882353, 0.46666667, 1)
 position = Vector2(23, -43)
-texture = ExtResource("11_st713")
+texture = ExtResource("9_xbowj")
 flip_h = true
 hframes = 3
 vframes = 2
@@ -749,7 +749,7 @@ frame = 4
 [node name="BROW_L" type="Sprite2D" parent="Face" unique_id=1931277823]
 modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
 position = Vector2(-20, -58)
-texture = ExtResource("9_28fix")
+texture = ExtResource("10_r6ror")
 hframes = 2
 vframes = 2
 
@@ -758,14 +758,14 @@ modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
 position = Vector2(26, -58)
 rotation = 3.1415925
 scale = Vector2(1, -1)
-texture = ExtResource("9_28fix")
+texture = ExtResource("10_r6ror")
 hframes = 2
 vframes = 2
 
 [node name="HAIR_FRONT" type="Sprite2D" parent="Face" unique_id=539248299]
 modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
 position = Vector2(3, 1)
-texture = ExtResource("4_f2aep")
+texture = ExtResource("4_dy2rr")
 hframes = 4
 vframes = 3
 frame = 6
@@ -773,14 +773,14 @@ frame = 6
 [node name="EXTRAS1" type="Sprite2D" parent="Face" unique_id=2092833097]
 modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
 position = Vector2(3, -33)
-texture = ExtResource("11_f2aep")
+texture = ExtResource("11_lall4")
 hframes = 3
 vframes = 3
 frame = 1
 
 [node name="TORSO" type="Sprite2D" parent="Face" unique_id=925362948]
 position = Vector2(4, 0)
-texture = ExtResource("11_iqtpi")
+texture = ExtResource("12_c2p78")
 hframes = 3
 vframes = 2
 frame = 2
@@ -798,54 +798,54 @@ libraries/ = SubResource("AnimationLibrary_13hut")
 
 [node name="LIGHT_1" type="Sprite2D" parent="SPEECH" unique_id=874774344]
 position = Vector2(0, 17)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 8
 
 [node name="LIGHT" type="Sprite2D" parent="SPEECH/LIGHT_1" unique_id=1681838734]
 modulate = Color(1, 1, 1, 0)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 
 [node name="LIGHT_2" type="Sprite2D" parent="SPEECH" unique_id=776327945]
 position = Vector2(0, 34)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 8
 
 [node name="LIGHT" type="Sprite2D" parent="SPEECH/LIGHT_2" unique_id=706437364]
 modulate = Color(1, 1, 1, 0)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 
 [node name="FRAME" type="Sprite2D" parent="SPEECH" unique_id=2141589907]
 position = Vector2(8, 4)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 1
 
 [node name="TR" type="Sprite2D" parent="SPEECH/FRAME" unique_id=1193869066]
 position = Vector2(398, 0)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 3
 
 [node name="BR" type="Sprite2D" parent="SPEECH/FRAME" unique_id=461582608]
 position = Vector2(398, 43)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 19
 
 [node name="BL" type="Sprite2D" parent="SPEECH/FRAME" unique_id=1973808241]
 position = Vector2(0, 43)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 17
@@ -853,7 +853,7 @@ frame = 17
 [node name="R" type="Sprite2D" parent="SPEECH/FRAME" unique_id=21129346]
 position = Vector2(398, 21.5)
 scale = Vector2(1, 4.375)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 11
@@ -861,7 +861,7 @@ frame = 11
 [node name="L" type="Sprite2D" parent="SPEECH/FRAME" unique_id=265586187]
 position = Vector2(0, 21.5)
 scale = Vector2(1, 4.375)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 9
@@ -869,7 +869,7 @@ frame = 9
 [node name="T" type="Sprite2D" parent="SPEECH/FRAME" unique_id=281005924]
 position = Vector2(199.00002, 0)
 scale = Vector2(48.75, 1)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 2
@@ -877,7 +877,7 @@ frame = 2
 [node name="B" type="Sprite2D" parent="SPEECH/FRAME" unique_id=301723833]
 position = Vector2(199, 43)
 scale = Vector2(48.749996, 1)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 18
@@ -885,7 +885,7 @@ frame = 18
 [node name="BG" type="Sprite2D" parent="SPEECH/FRAME" unique_id=579541357]
 position = Vector2(198.99998, 21.5)
 scale = Vector2(48.749996, 4.375)
-texture = ExtResource("13_iqtpi")
+texture = ExtResource("13_w3cat")
 hframes = 8
 vframes = 3
 frame = 10
@@ -899,7 +899,7 @@ offset_top = 4.0
 offset_right = 414.0
 offset_bottom = 46.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("15_qswva")
+theme_override_fonts/font = ExtResource("14_ypcsf")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_f2aep")
 theme_override_styles/focus = SubResource("StyleBoxFlat_iqtpi")
@@ -915,8 +915,8 @@ offset_top = 4.0
 offset_right = 405.0
 offset_bottom = 48.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5882353)
-theme_override_fonts/normal_font = ExtResource("15_qswva")
-theme_override_fonts/bold_font = ExtResource("15_qswva")
+theme_override_fonts/normal_font = ExtResource("14_ypcsf")
+theme_override_fonts/bold_font = ExtResource("14_ypcsf")
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 theme_override_font_sizes/bold_italics_font_size = 12
@@ -925,13 +925,13 @@ theme_override_font_sizes/mono_font_size = 12
 bbcode_enabled = true
 text = "Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label Rich Text Label "
 
-[node name="BUTTON_NEXT" parent="SPEECH" unique_id=412911806 instance=ExtResource("13_0m8fo")]
+[node name="BUTTON_NEXT" parent="SPEECH" unique_id=412911806 instance=ExtResource("15_pnaeo")]
 visible = false
 layout_mode = 0
 offset_top = 44.0
 offset_bottom = 60.0
 
-[node name="BUTTON_PREV" parent="SPEECH" unique_id=1459669067 instance=ExtResource("13_0m8fo")]
+[node name="BUTTON_PREV" parent="SPEECH" unique_id=1459669067 instance=ExtResource("15_pnaeo")]
 visible = false
 layout_mode = 0
 offset_top = -9.0
@@ -945,7 +945,7 @@ position = Vector2(12, 28)
 libraries/ = SubResource("AnimationLibrary_iki1w")
 autoplay = &"RESET"
 
-[node name="OPTION1" parent="OPTIONS" unique_id=1501501326 instance=ExtResource("14_qswva")]
+[node name="OPTION1" parent="OPTIONS" unique_id=1501501326 instance=ExtResource("16_hegdm")]
 offset_left = -230.0
 offset_right = -23.0
 focus_neighbor_left = NodePath("")
@@ -955,7 +955,7 @@ focus_neighbor_bottom = NodePath("")
 focus_next = NodePath("")
 focus_previous = NodePath("")
 
-[node name="OPTION2" parent="OPTIONS" unique_id=1725620087 instance=ExtResource("14_qswva")]
+[node name="OPTION2" parent="OPTIONS" unique_id=1725620087 instance=ExtResource("16_hegdm")]
 offset_left = -230.0
 offset_top = 34.0
 offset_right = -23.0
@@ -969,7 +969,7 @@ focus_previous = NodePath("")
 disabled = true
 text = "2"
 
-[node name="OPTION3" parent="OPTIONS" unique_id=1429337820 instance=ExtResource("14_qswva")]
+[node name="OPTION3" parent="OPTIONS" unique_id=1429337820 instance=ExtResource("16_hegdm")]
 offset_left = -230.0
 offset_top = 80.0
 offset_right = -23.0
@@ -983,7 +983,7 @@ focus_previous = NodePath("")
 disabled = true
 text = "3"
 
-[node name="OPTION4" parent="OPTIONS" unique_id=1316573648 instance=ExtResource("14_qswva")]
+[node name="OPTION4" parent="OPTIONS" unique_id=1316573648 instance=ExtResource("16_hegdm")]
 offset_left = -230.0
 offset_top = 120.0
 offset_right = -23.0
@@ -1017,7 +1017,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
 theme_override_constants/line_spacing = 0
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
-theme_override_fonts/font = ExtResource("15_qswva")
+theme_override_fonts/font = ExtResource("14_ypcsf")
 theme_override_font_sizes/font_size = 12
 text = "You have no topics yet. Collect topics during conversations by clicking on linked words, then you can use them here."
 autowrap_mode = 3
@@ -1031,7 +1031,7 @@ offset_right = 91.0
 offset_bottom = 5.0
 mouse_default_cursor_shape = 2
 theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("15_qswva")
+theme_override_fonts/font = ExtResource("14_ypcsf")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yvle0")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_8xntv")
@@ -1048,7 +1048,7 @@ offset_right = 91.0
 offset_bottom = 27.0
 mouse_default_cursor_shape = 2
 theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("15_qswva")
+theme_override_fonts/font = ExtResource("14_ypcsf")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yvle0")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_8xntv")
@@ -1065,7 +1065,7 @@ offset_right = 91.0
 offset_bottom = 49.0
 mouse_default_cursor_shape = 2
 theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("15_qswva")
+theme_override_fonts/font = ExtResource("14_ypcsf")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yvle0")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_8xntv")
@@ -1077,7 +1077,7 @@ alignment = 0
 
 [node name="VOCAB_BUTTON" type="Node2D" parent="." unique_id=651052622]
 
-[node name="BTN_TOPIC_TOGGLE" parent="VOCAB_BUTTON" unique_id=583279370 instance=ExtResource("17_f2aep")]
+[node name="BTN_TOPIC_TOGGLE" parent="VOCAB_BUTTON" unique_id=583279370 instance=ExtResource("17_shjrd")]
 offset_left = 10.0
 offset_top = 7.0
 offset_right = 38.0

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw1er3ialt8oa"]
 
 [ext_resource type="Script" uid="uid://coa023frgpebs" path="res://SCENES/UI/pause.gd" id="1_a8v3f"]
-[ext_resource type="LabelSettings" uid="uid://b4brhc5jnbat1" path="res://pause_label.tres" id="2_a8v3f"]
+[ext_resource type="LabelSettings" uid="uid://b4brhc5jnbat1" path="res://SCENES/UI/pause_label.tres" id="2_a8v3f"]
 
 [node name="Pause" type="Node2D" unique_id=548299922]
 script = ExtResource("1_a8v3f")
