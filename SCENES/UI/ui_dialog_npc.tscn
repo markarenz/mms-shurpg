@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://8ulmi26yko8m" path="res://SCENES/NPCs/face_sprite_heads.png" id="7_f2aep"]
 [ext_resource type="Texture2D" uid="uid://bqien1le1iv8p" path="res://SCENES/NPCs/face_sprite_brows.png" id="9_28fix"]
 [ext_resource type="Texture2D" uid="uid://ct0j3mwdco6iy" path="res://SCENES/NPCs/face_sprite_noses.png" id="11_28fix"]
+[ext_resource type="Texture2D" uid="uid://b6wjdwtggjdf3" path="res://SCENES/NPCs/face_sprite_extras.png" id="11_f2aep"]
 [ext_resource type="Texture2D" uid="uid://dl8b7y3cv6b6o" path="res://SCENES/NPCs/face_sprite_torsos.png" id="11_iqtpi"]
 [ext_resource type="Texture2D" uid="uid://dk7h4pje0n02q" path="res://SCENES/NPCs/face_sprite_eyes.png" id="11_st713"]
 [ext_resource type="PackedScene" uid="uid://b1jn8lf044y6" path="res://SCENES/UI/buttons/buton_caret.tscn" id="13_0m8fo"]
@@ -663,7 +664,6 @@ position = Vector2(3, 1)
 texture = ExtResource("4_f2aep")
 hframes = 4
 vframes = 3
-frame = 1
 
 [node name="NECK" type="Sprite2D" parent="Face" unique_id=920760136]
 modulate = Color(0.7, 0.5656, 0.44799998, 1)
@@ -692,8 +692,8 @@ hframes = 3
 vframes = 2
 
 [node name="NOSE" type="Sprite2D" parent="Face" unique_id=1801277365]
-modulate = Color(0.7882353, 0.63529414, 0.5058824, 1)
-position = Vector2(3, -25)
+modulate = Color(0.79, 0.63831997, 0.5056, 1)
+position = Vector2(3, -23)
 texture = ExtResource("11_28fix")
 hframes = 2
 vframes = 2
@@ -768,14 +768,22 @@ position = Vector2(3, 1)
 texture = ExtResource("4_f2aep")
 hframes = 4
 vframes = 3
-frame = 7
+frame = 6
+
+[node name="EXTRAS1" type="Sprite2D" parent="Face" unique_id=2092833097]
+modulate = Color(0.61960787, 0.3254902, 0.09411765, 1)
+position = Vector2(3, -33)
+texture = ExtResource("11_f2aep")
+hframes = 3
+vframes = 3
+frame = 1
 
 [node name="TORSO" type="Sprite2D" parent="Face" unique_id=925362948]
 position = Vector2(4, 0)
 texture = ExtResource("11_iqtpi")
 hframes = 3
 vframes = 2
-frame = 3
+frame = 2
 
 [node name="SPEECH" type="Panel" parent="." unique_id=211315780]
 layout_mode = 0

@@ -19,6 +19,7 @@ extends Control
 @onready var hair_back = $"Face/HAIR_BACK"
 @onready var hair_front = $"Face/HAIR_FRONT"
 @onready var torso = $"Face/TORSO"
+@onready var extras1 = $"Face/EXTRAS1"
 
 @onready var button_prev = $"SPEECH/BUTTON_PREV"
 @onready var button_next = $"SPEECH/BUTTON_NEXT"
@@ -56,8 +57,10 @@ const PORTRAIT_COLORS = {
 
 	GREEN = "2a9640",
 	RED = "db3532",
+	RED_25 = "db353240",
 	BLUE = "49698c",
-	WHITE = 'ffffff'
+	WHITE = 'ffffff',
+	BLACK = "222222"
 }
 
 const HEAD_FRAME = {
@@ -123,6 +126,14 @@ const NOSE_FRAME = {
 	NARROW = 2,
 	NOSTRILS = 3
 }
+
+const EXTRAS_FRAME = {
+	BEARD = 1,
+	STACHE = 2,
+	EYE_PATCH = 3,
+	BLUSH = 4
+}
+
 
 var is_active = false
 var is_speaking = false
@@ -235,13 +246,9 @@ func init_portrait():
 	# Nose
 	nose.frame = NOSE_FRAME.get(portrait.nose.type, 0)
 
-	# Facepaint
-		# Type
-		# Color
-
-	# Accessories
-		# Types (list)
-		# Scars, Eye Patch, mole
+	# Extras
+	extras1.frame = EXTRAS_FRAME.get(portrait.extras[0].type, 0)
+	extras1.modulate = PORTRAIT_COLORS.get(portrait.extras[0].color, Color(1, 1, 1))
 
 func blink():
 	if (is_active):

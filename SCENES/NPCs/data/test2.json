@@ -19,7 +19,7 @@
     },
     "eyes": {
       "type": "SAD",
-      "color": "EYES_GREY"
+      "color": "EYES_BLUE"
     },
     "mouth": {
       "type": "SMILE"
@@ -28,17 +28,12 @@
       "type": "SPACE_SUIT",
       "color": "WHITE"
     },
-    "facial_hair": {
-      "type": 0,
-      "color": ""
-    },
-    "face_paint": {
-      "type": 0,
-      "color": ""
-    },
-    "accessories": {
-      "types": ""
-    }
+    "extras": [
+      {
+        "type": "BLUSH",
+        "color": "RED_25"
+      }
+    ]
   },
   "flag_checks": [
     {

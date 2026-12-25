@@ -61,6 +61,15 @@ shape = SubResource("RectangleShape2D_yvle0")
 
 [node name="PlayerGroup" type="Node2D" parent="." unique_id=1311740345]
 
+[node name="SHADOW" type="Sprite2D" parent="PlayerGroup" unique_id=959619187]
+modulate = Color(1, 1, 1, 0.39215687)
+material = ExtResource("5_xyp8d")
+position = Vector2(2, -1)
+texture = ExtResource("2_b63ls")
+hframes = 8
+vframes = 8
+frame = 2
+
 [node name="EngineSprite" type="AnimatedSprite2D" parent="PlayerGroup" unique_id=835065059]
 material = ExtResource("5_xyp8d")
 position = Vector2(-6, 0)
