@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dggvlwow517iu" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pads.png" id="1_wn2pq"]
 [ext_resource type="Script" uid="uid://bo8dl7p84ytfs" path="res://SCENES/FLYING_MODE/LANDING_PADS/landing_pad_outpost.gd" id="1_yw3oq"]
+[ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="3_17fgt"]
 [ext_resource type="Texture2D" uid="uid://lw1jtjc438en" path="res://SCENES/FLYING_MODE/PLAYER/light_64.png" id="3_7740u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_po4fg"]
@@ -573,6 +574,7 @@ vframes = 4
 frame = 4
 
 [node name="GARAGE" type="Node2D" parent="." unique_id=2046548395]
+visible = false
 position = Vector2(0, -16)
 
 [node name="FILL" type="Polygon2D" parent="GARAGE" unique_id=1203104171]
@@ -593,6 +595,40 @@ texture = ExtResource("1_wn2pq")
 hframes = 2
 vframes = 4
 frame = 6
+
+[node name="SHOP" type="Node2D" parent="." unique_id=289136978]
+position = Vector2(0, -16)
+
+[node name="FILL" type="Polygon2D" parent="SHOP" unique_id=608863810]
+visible = false
+color = Color(0.7434876, 0.46345234, 0.15558416, 1)
+polygon = PackedVector2Array(-25, 16, 25, 16, 25, 4, 11, 4, 10, -4, -10, -3, -10, 4, -25, 5)
+
+[node name="BOT" type="Sprite2D" parent="SHOP" unique_id=847515284]
+visible = false
+z_index = -1
+position = Vector2(11, -7)
+texture = ExtResource("1_wn2pq")
+hframes = 16
+vframes = 16
+frame = 34
+
+[node name="HOUSE_SPRITE" type="Sprite2D" parent="SHOP" unique_id=317316969]
+visible = false
+texture = ExtResource("1_wn2pq")
+hframes = 2
+vframes = 4
+frame = 6
+
+[node name="Label" type="Label" parent="SHOP" unique_id=2134574090]
+offset_left = -5.0
+offset_top = -9.0
+offset_right = 6.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("3_17fgt")
+theme_override_font_sizes/font_size = 24
+text = "?"
+horizontal_alignment = 1
 
 [node name="Spot" type="Sprite2D" parent="." unique_id=842900463]
 modulate = Color(1, 1, 1, 0)

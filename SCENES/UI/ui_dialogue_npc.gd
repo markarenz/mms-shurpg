@@ -20,6 +20,7 @@ extends Control
 @onready var hair_front = $"Face/HAIR_FRONT"
 @onready var torso = $"Face/TORSO"
 @onready var extras1 = $"Face/EXTRAS1"
+@onready var extras2 = $"Face/EXTRAS2"
 
 @onready var button_prev = $"SPEECH/BUTTON_PREV"
 @onready var button_next = $"SPEECH/BUTTON_NEXT"
@@ -130,7 +131,8 @@ const EXTRAS_FRAME = {
 	BEARD = 1,
 	STACHE = 2,
 	EYE_PATCH = 3,
-	BLUSH = 4
+	BLUSH = 4,
+	GLASSES = 5 # FULL COLOR
 }
 
 var is_active = false
@@ -223,13 +225,7 @@ func init_portrait():
 	torso.frame = TORSO_FRAME.get(portrait.torso.type, 0)
 	torso.modulate = PORTRAIT_COLORS.get(portrait.torso.color, PORTRAIT_COLORS['GREEN'])
 
-	# Facial Hair
-		# Type
-		# Color (use hair color)
-	# Eyes
-
 	# First two eye sprites are reserved, bump 2 to +1
-
 	eye_l.frame = EYES_FRAME.get(portrait.eyes.type, 0)
 	eye_r.frame = EYES_FRAME.get(portrait.eyes.type, 0)
 	var eye_color = PORTRAIT_COLORS.get(portrait.eyes.color, 'bb0022')
@@ -244,9 +240,19 @@ func init_portrait():
 	# Nose
 	nose.frame = NOSE_FRAME.get(portrait.nose.type, 0)
 
-	# Extras
-	extras1.frame = EXTRAS_FRAME.get(portrait.extras[0].type, 0)
-	extras1.modulate = PORTRAIT_COLORS.get(portrait.extras[0].color, Color(1, 1, 1))
+	# Extras - Supports 2 layers of extras for now.
+	if (portrait.extras[0]):
+		extras1.visible = true
+		extras1.frame = EXTRAS_FRAME.get(portrait.extras[0].type, 0)
+		extras1.modulate = PORTRAIT_COLORS.get(portrait.extras[0].color, Color(1, 1, 1))
+	else:
+		extras1.visible = false
+	if (portrait.extras[1]):
+		extras2.visible = true
+		extras2.frame = EXTRAS_FRAME.get(portrait.extras[1].type, 0)
+		extras2.modulate = PORTRAIT_COLORS.get(portrait.extras[1].color, Color(1, 1, 1))
+	else:
+		extras2.visible = false
 
 func blink():
 	if (is_active):

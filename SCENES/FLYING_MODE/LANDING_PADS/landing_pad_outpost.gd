@@ -10,8 +10,10 @@ extends StaticBody2D
 func _ready() -> void:
 	var display_house = $HOUSE
 	var display_garage = $GARAGE
+	var display_shop = $SHOP
 	display_house.visible = false
 	display_garage.visible = false
+	display_shop.visible = false
 	match outpost_type:
 		GameUtils.OUTPOST_TYPES.GARAGE:
 			display_garage.visible = true
@@ -19,6 +21,9 @@ func _ready() -> void:
 		GameUtils.OUTPOST_TYPES.NPC:
 			display_house.visible = true
 			$HOUSE/FILL.modulate = color_fill
+		GameUtils.OUTPOST_TYPES.SHOP:
+			display_shop.visible = true
+			#$SHOP/FILL.modulate = color_fill
 		_:
 			print("ERROR: Unknown outpost type. ", outpost_type)
 
