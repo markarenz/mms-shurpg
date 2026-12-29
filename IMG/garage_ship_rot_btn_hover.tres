@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cyqpqbej5b6kr"]
+
+[ext_resource type="Texture2D" uid="uid://m45o61aa5dwo" path="res://IMG/garage-sprites.png" id="1_pxqdd"]
+
+[resource]
+atlas = ExtResource("1_pxqdd")
+region = Rect2(24, 0, 24, 24)

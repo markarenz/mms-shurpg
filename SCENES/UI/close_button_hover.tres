@@ -5,4 +5,4 @@ load_path = "res://.godot/imported/buttons.png-9ddfb020dfbd2781aa7178d67d0d0395.
 
 [resource]
 atlas = SubResource("CompressedTexture2D_7v618")
-region = Rect2(16, 0, 17, 17)
+region = Rect2(16, 0, 16, 16)

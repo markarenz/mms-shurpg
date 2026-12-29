@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dw1er3ialt8oa" path="res://SCENES/UI/pause.tscn" id="2_dys71"]
 [ext_resource type="PackedScene" uid="uid://cuokopo2dacxh" path="res://SCENES/UI/transition.tscn" id="3_rmnbr"]
 [ext_resource type="PackedScene" uid="uid://go6xaitohhdw" path="res://SCENES/UI/ui_xp.tscn" id="4_qw8cq"]
-[ext_resource type="PackedScene" uid="uid://cfs6wt73thxn2" path="res://SCENES/UI/ui_dialogue_npc.tscn" id="5_iddhf"]
+[ext_resource type="PackedScene" uid="uid://cfs6wt73thxn2" path="res://SCENES/UI/ui_dialog_npc.tscn" id="5_iddhf"]
+[ext_resource type="PackedScene" uid="uid://qpdcnakdmv8r" path="res://SCENES/UI/ui_dialog_garage.tscn" id="6_lrssy"]
 
 [node name="HUD" type="CanvasLayer" unique_id=74590702]
 
@@ -21,3 +22,5 @@ visible = false
 position = Vector2(419, 8)
 
 [node name="UiDialogue" parent="." unique_id=394601374 instance=ExtResource("5_iddhf")]
+
+[node name="UIGarage" parent="." unique_id=691426540 instance=ExtResource("6_lrssy")]

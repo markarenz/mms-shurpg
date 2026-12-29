@@ -92,5 +92,11 @@ position = Vector2(765, 184)
 npc_id = "test2"
 color_fill = Color(0.19085929, 0.609557, 0.5856526, 1)
 
+[node name="LandingPadOutpost2" parent="." unique_id=15717618 instance=ExtResource("7_4wp2s")]
+position = Vector2(326, 216)
+outpost_type = "garage"
+npc_id = "garage1"
+color_fill = Color(0.19085929, 0.609557, 0.5856526, 1)
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1258704555]
 color = Color(0.4, 0.4, 0.4, 1)

@@ -14,7 +14,11 @@ var stats = {
 		"area": 'area_0',
 		"area_last": '',
 		"vocab": {},
-		"inventory": {},
+		"inventory": {
+			"cash": 100000,
+			"iron": 15000,
+			"plutonium": 0
+		},
 	},
 	"ship": {
 		"light_level": 4,
@@ -33,6 +37,8 @@ signal dialog_activated(dialogType: String, contentId: String)
 signal flag_changed(flag_name: String)
 signal can_pause_changed(value: bool)
 signal vocab_updated(num_words: int)
+signal inventory_updated()
+signal ship_upgraded_updated()
 
 func set_camera_lock(val: bool) -> void:
 	camera_lock = val
@@ -87,3 +93,17 @@ func set_can_pause(value: bool) -> void:
 func add_vocab(value: String) -> void:
 	stats.player.vocab[value] = true	
 	vocab_updated.emit(stats.player.vocab.size())
+
+func update_inventory_item_qty(key: String, d_qty: int) -> void:
+	stats.player.inventory[key] += d_qty
+	inventory_updated.emit()
+
+func check_inventory_qty(key: String, qty: int) -> bool:
+	return Globals.stats.player.inventory[key] >= qty
+
+func update_ship_upgrade(key: String) -> void:
+	stats.ship[key] = true
+	ship_upgraded_updated.emit()
+
+func check_ship_upgrade(key: String) -> bool:
+	return bool(stats.ship.get(key, false))

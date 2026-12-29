@@ -160,17 +160,19 @@ func init_focus():
 	$"CloseButton".grab_focus.call_deferred()
 
 func open_dialog_with_content(dialogType: String, contentId: String):
-	if (dialogType == GameUtils.OUTPOST_TYPES.NPC):
-		visible = true
-		current_content_id = contentId
-		is_active = true
-		init_npc()
-		set_speech_text('', false)
-		anim_player.play('open')
-		Globals.set_can_pause(false)
-		init_focus()
-		await anim_player.animation_finished
-		post_init_npc()
+	if (dialogType != GameUtils.OUTPOST_TYPES.NPC):
+		return
+
+	visible = true
+	current_content_id = contentId
+	is_active = true
+	init_npc()
+	set_speech_text('', false)
+	anim_player.play('open')
+	Globals.set_can_pause(false)
+	init_focus()
+	await anim_player.animation_finished
+	post_init_npc()
 
 func post_init_npc():
 	init_dialogue()

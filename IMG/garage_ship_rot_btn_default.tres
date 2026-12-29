@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cxobr1afil78s"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mjujo"]
+load_path = "res://.godot/imported/garage-sprites.png-571b66477ed7d6836f952b38837e9548.ctex"
+
+[resource]
+atlas = SubResource("CompressedTexture2D_mjujo")
+region = Rect2(0, 0, 24, 24)

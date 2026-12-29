@@ -1,0 +1,430 @@
+[gd_scene format=3 uid="uid://dpa63hpytmu1w"]
+
+[ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="1_iidjs"]
+[ext_resource type="Script" uid="uid://c03dpd3w3wjv2" path="res://SCENES/UI/garage_upgrade_detail.gd" id="1_rfnjl"]
+[ext_resource type="Texture2D" uid="uid://m45o61aa5dwo" path="res://IMG/garage-sprites.png" id="3_ig3kt"]
+[ext_resource type="Texture2D" uid="uid://dosepo0a3sesk" path="res://IMG/buy_btn_pressed.png" id="4_ig3kt"]
+[ext_resource type="StyleBox" uid="uid://pm01npbbwh05" path="res://SCENES/UI/buttons/buy_btn_default.tres" id="4_pg3nb"]
+[ext_resource type="StyleBox" uid="uid://bwa5gooeti8gi" path="res://SCENES/UI/buttons/garage_upgrade_header_default.tres" id="4_ryglf"]
+[ext_resource type="StyleBox" uid="uid://8s0b35lyop86" path="res://SCENES/UI/buttons/garage_upgrade_header_pressed.tres" id="5_pg3nb"]
+[ext_resource type="StyleBox" uid="uid://fardky7eierx" path="res://SCENES/UI/buttons/garage_upgrade_header_hover_focus.tres" id="6_2fxvt"]
+[ext_resource type="Texture2D" uid="uid://kjlc57717fey" path="res://IMG/buy_btn_disabled.png" id="6_22wgu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pg3nb"]
+texture = ExtResource("4_ig3kt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cboir"]
+texture = ExtResource("6_22wgu")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6cjn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4, 0.4, 0.4, 1)
+corner_detail = 5
+
+[sub_resource type="Animation" id="Animation_rfnjl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BTN_UPGRADE_1/ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ryglf"]
+resource_name = "close"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BTN_UPGRADE_1/ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ig3kt"]
+resource_name = "open"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BTN_UPGRADE_1/ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ryglf"]
+_data = {
+&"RESET": SubResource("Animation_rfnjl"),
+&"close": SubResource("Animation_ryglf"),
+&"open": SubResource("Animation_ig3kt")
+}
+
+[sub_resource type="Animation" id="Animation_pg3nb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_22wgu"]
+resource_name = "close"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2fxvt"]
+resource_name = "open"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_22wgu"]
+_data = {
+&"RESET": SubResource("Animation_pg3nb"),
+&"close": SubResource("Animation_22wgu"),
+&"open": SubResource("Animation_2fxvt")
+}
+
+[sub_resource type="Animation" id="Animation_xdhka"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_g2sqa"]
+resource_name = "close"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6ytp1"]
+resource_name = "open"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ACTIVE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ekhf0"]
+_data = {
+&"RESET": SubResource("Animation_xdhka"),
+&"close": SubResource("Animation_g2sqa"),
+&"open": SubResource("Animation_6ytp1")
+}
+
+[node name="UPGRADE_DETAIL" type="Control" unique_id=776610987]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rfnjl")
+
+[node name="FRAME" type="Node2D" parent="." unique_id=1081725515]
+z_index = -1
+
+[node name="TL" type="Sprite2D" parent="FRAME" unique_id=344539791]
+position = Vector2(4, 4)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 32
+
+[node name="M" type="Sprite2D" parent="FRAME" unique_id=932850064]
+position = Vector2(65.499985, 37.000004)
+scale = Vector2(14.374997, 7.2500005)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 35
+
+[node name="L" type="Sprite2D" parent="FRAME" unique_id=774207105]
+position = Vector2(4, 36.999996)
+scale = Vector2(1, 7.249999)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 34
+
+[node name="R" type="Sprite2D" parent="FRAME" unique_id=1159138740]
+position = Vector2(127, 37)
+scale = Vector2(1, 7.249999)
+texture = ExtResource("3_ig3kt")
+flip_h = true
+hframes = 9
+vframes = 9
+frame = 34
+
+[node name="T" type="Sprite2D" parent="FRAME" unique_id=1440199243]
+position = Vector2(65.5, 4)
+scale = Vector2(14.374999, 1)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 33
+
+[node name="B" type="Sprite2D" parent="FRAME" unique_id=1185645908]
+position = Vector2(65.5, 70)
+scale = Vector2(14.375, 1)
+texture = ExtResource("3_ig3kt")
+flip_v = true
+hframes = 9
+vframes = 9
+frame = 33
+
+[node name="TR" type="Sprite2D" parent="FRAME" unique_id=440661762]
+position = Vector2(127, 4)
+texture = ExtResource("3_ig3kt")
+flip_h = true
+hframes = 9
+vframes = 9
+frame = 32
+
+[node name="BL" type="Sprite2D" parent="FRAME" unique_id=1565386161]
+position = Vector2(4, 70)
+texture = ExtResource("3_ig3kt")
+flip_v = true
+hframes = 9
+vframes = 9
+frame = 32
+
+[node name="BR" type="Sprite2D" parent="FRAME" unique_id=1695610243]
+position = Vector2(127, 70)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 41
+
+[node name="MOCK_IMG" type="ColorRect" parent="." unique_id=1208189673]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 15.0
+offset_right = 129.0
+offset_bottom = 53.0
+color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+
+[node name="LABEL_UPGRADE" type="Label" parent="." unique_id=923622068]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 16.0
+offset_right = 87.0
+offset_bottom = 30.0
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("1_iidjs")
+theme_override_font_sizes/font_size = 12
+text = "Spread Gun"
+
+[node name="LABEL_COST" type="Label" parent="." unique_id=363223806]
+custom_maximum_size = Vector2(85, 41)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 30.0
+offset_right = 87.0
+offset_bottom = 70.0
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("1_iidjs")
+theme_override_font_sizes/font_size = 8
+text = "◊1500
++ 100 iron
++ 200 sulphur
++ 1,500 Nonsense"
+autowrap_mode = 3
+
+[node name="BTN_BUY" type="Button" parent="." unique_id=766716872]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 54.0
+offset_right = 129.0
+offset_bottom = 72.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("1_iidjs")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = ExtResource("4_pg3nb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pg3nb")
+theme_override_styles/hover = ExtResource("4_pg3nb")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_cboir")
+theme_override_styles/focus = ExtResource("4_pg3nb")
+text = "BUY"
+
+[node name="BTN_UPGRADE_1" type="Button" parent="." unique_id=198757124]
+z_index = -1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 43.0
+offset_bottom = 14.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_iidjs")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("4_ryglf")
+theme_override_styles/pressed = ExtResource("5_pg3nb")
+theme_override_styles/hover = ExtResource("6_2fxvt")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_u6cjn")
+theme_override_styles/focus = ExtResource("6_2fxvt")
+text = "    1"
+
+[node name="AnimationPlayer_1" type="AnimationPlayer" parent="BTN_UPGRADE_1" unique_id=1736736316]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ryglf")
+
+[node name="DOT" type="Sprite2D" parent="BTN_UPGRADE_1" unique_id=1598499905]
+position = Vector2(14, 6)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 30
+
+[node name="ACTIVE" type="ColorRect" parent="BTN_UPGRADE_1" unique_id=2118130856]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 41.0
+offset_bottom = 12.0
+scale = Vector2(1e-05, 1)
+color = Color(0.07450981, 0.47058824, 0.5254902, 1)
+
+[node name="BTN_UPGRADE_2" type="Button" parent="." unique_id=1875872502]
+z_index = -1
+layout_mode = 0
+offset_left = 44.0
+offset_top = 2.0
+offset_right = 87.0
+offset_bottom = 14.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_iidjs")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("4_ryglf")
+theme_override_styles/pressed = ExtResource("5_pg3nb")
+theme_override_styles/hover = ExtResource("6_2fxvt")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_u6cjn")
+theme_override_styles/focus = ExtResource("6_2fxvt")
+text = "     2"
+
+[node name="AnimationPlayer_2" type="AnimationPlayer" parent="BTN_UPGRADE_2" unique_id=1874085272]
+libraries/ = SubResource("AnimationLibrary_22wgu")
+
+[node name="DOT" type="Sprite2D" parent="BTN_UPGRADE_2" unique_id=1900117869]
+position = Vector2(16, 6)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 30
+
+[node name="ACTIVE" type="ColorRect" parent="BTN_UPGRADE_2" unique_id=387568092]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 43.0
+offset_bottom = 12.0
+scale = Vector2(1e-05, 1)
+color = Color(0.07450981, 0.47058824, 0.5254902, 1)
+
+[node name="BTN_UPGRADE_3" type="Button" parent="." unique_id=395947995]
+z_index = -1
+layout_mode = 0
+offset_left = 88.0
+offset_top = 2.0
+offset_right = 129.0
+offset_bottom = 14.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_iidjs")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("4_ryglf")
+theme_override_styles/pressed = ExtResource("5_pg3nb")
+theme_override_styles/hover = ExtResource("6_2fxvt")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_u6cjn")
+theme_override_styles/focus = ExtResource("6_2fxvt")
+text = "    3"
+
+[node name="AnimationPlayer_3" type="AnimationPlayer" parent="BTN_UPGRADE_3" unique_id=1667780975]
+libraries/ = SubResource("AnimationLibrary_ekhf0")
+
+[node name="DOT" type="Sprite2D" parent="BTN_UPGRADE_3" unique_id=1695743801]
+position = Vector2(14, 6)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 30
+
+[node name="ACTIVE" type="ColorRect" parent="BTN_UPGRADE_3" unique_id=1751102411]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 41.0
+offset_bottom = 12.0
+scale = Vector2(1e-05, 1)
+color = Color(0.07450981, 0.47058824, 0.5254902, 1)
+
+[connection signal="pressed" from="BTN_BUY" to="." method="purchase"]
