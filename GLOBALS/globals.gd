@@ -32,7 +32,7 @@ signal area_changed()
 signal player_health_updated(new_health: float)
 signal player_death()
 signal xp_updated()
-signal ship_light_changed()
+# signal ship_light_changed()
 signal dialog_activated(dialogType: String, contentId: String)
 signal flag_changed(flag_name: String)
 signal can_pause_changed(value: bool)
@@ -68,9 +68,9 @@ func change_area(next_area_id: String) -> void:
 func area_change_transition_complete() -> void:
 	area_changed.emit()
 
-func change_player_light(value: int) -> void:
-	stats.ship.light = value
-	ship_light_changed.emit()
+# func change_player_light(value: int) -> void:
+# 	stats.ship.light = value
+# 	ship_light_changed.emit()
 
 #func clearInputs() -> void:
 	#for action in InputMap.get_actions():
@@ -91,7 +91,7 @@ func set_can_pause(value: bool) -> void:
 	can_pause_changed.emit(can_pause)
 
 func add_vocab(value: String) -> void:
-	stats.player.vocab[value] = true	
+	stats.player.vocab[value] = true
 	vocab_updated.emit(stats.player.vocab.size())
 
 func update_inventory_item_qty(key: String, d_qty: int) -> void:
@@ -107,3 +107,11 @@ func update_ship_upgrade(key: String) -> void:
 
 func check_ship_upgrade(key: String) -> bool:
 	return bool(stats.ship.get(key, false))
+
+func get_light_level() -> int:
+	var light_level = 1
+	if "utility__light_1" in stats.ship:
+		light_level += 1
+	if "utility__light_2" in stats.ship:
+		light_level += 1
+	return light_level

@@ -3,12 +3,106 @@
 [ext_resource type="FontFile" uid="uid://df1fmqm6y0uxs" path="res://FONTS/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="1_iidjs"]
 [ext_resource type="Script" uid="uid://c03dpd3w3wjv2" path="res://SCENES/UI/garage_upgrade_detail.gd" id="1_rfnjl"]
 [ext_resource type="Texture2D" uid="uid://m45o61aa5dwo" path="res://IMG/garage-sprites.png" id="3_ig3kt"]
+[ext_resource type="Texture2D" uid="uid://dib6yl7t3tjll" path="res://IMG/garage_upgrade_imgs.png" id="3_pg3nb"]
 [ext_resource type="Texture2D" uid="uid://dosepo0a3sesk" path="res://IMG/buy_btn_pressed.png" id="4_ig3kt"]
 [ext_resource type="StyleBox" uid="uid://pm01npbbwh05" path="res://SCENES/UI/buttons/buy_btn_default.tres" id="4_pg3nb"]
 [ext_resource type="StyleBox" uid="uid://bwa5gooeti8gi" path="res://SCENES/UI/buttons/garage_upgrade_header_default.tres" id="4_ryglf"]
 [ext_resource type="StyleBox" uid="uid://8s0b35lyop86" path="res://SCENES/UI/buttons/garage_upgrade_header_pressed.tres" id="5_pg3nb"]
 [ext_resource type="StyleBox" uid="uid://fardky7eierx" path="res://SCENES/UI/buttons/garage_upgrade_header_hover_focus.tres" id="6_2fxvt"]
 [ext_resource type="Texture2D" uid="uid://kjlc57717fey" path="res://IMG/buy_btn_disabled.png" id="6_22wgu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56yah"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(0, 114, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fxvt"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(0, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22wgu"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(41, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdhka"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(82, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg3nb"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(0, 38, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2sqa"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(41, 38, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ytp1"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(82, 38, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekhf0"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(0, 76, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybs0n"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(82, 76, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfv23"]
+atlas = ExtResource("3_pg3nb")
+region = Rect2(41, 76, 41, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ryglf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56yah")
+}],
+"loop": 1,
+"name": &"UNKNOWN",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fxvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22wgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdhka")
+}],
+"loop": 1,
+"name": &"weapon_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pg3nb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2sqa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ytp1")
+}],
+"loop": 1,
+"name": &"weapon_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekhf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybs0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfv23")
+}],
+"loop": 1,
+"name": &"weapon_3",
+"speed": 5.0
+}]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pg3nb"]
 texture = ExtResource("4_ig3kt")
@@ -192,7 +286,6 @@ anchors_preset = 0
 script = ExtResource("1_rfnjl")
 
 [node name="FRAME" type="Node2D" parent="." unique_id=1081725515]
-z_index = -1
 
 [node name="TL" type="Sprite2D" parent="FRAME" unique_id=344539791]
 position = Vector2(4, 4)
@@ -266,39 +359,65 @@ hframes = 9
 vframes = 9
 frame = 41
 
-[node name="MOCK_IMG" type="ColorRect" parent="." unique_id=1208189673]
-layout_mode = 0
-offset_left = 88.0
+[node name="DESC_BG" type="ColorRect" parent="FRAME" unique_id=528495466]
+offset_left = 2.0
 offset_top = 15.0
-offset_right = 129.0
-offset_bottom = 53.0
-color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+offset_right = 87.0
+offset_bottom = 37.0
+color = Color(0.07450981, 0.47058824, 0.5254902, 1)
+
+[node name="INFO_BG" type="ColorRect" parent="FRAME" unique_id=300222377]
+offset_left = 2.0
+offset_top = 38.0
+offset_right = 87.0
+offset_bottom = 72.0
+color = Color(0.16026929, 0.16026932, 0.16026923, 1)
+
+[node name="IMG" type="AnimatedSprite2D" parent="." unique_id=122796811]
+position = Vector2(108.5, 34)
+sprite_frames = SubResource("SpriteFrames_ryglf")
+animation = &"UNKNOWN"
 
 [node name="LABEL_UPGRADE" type="Label" parent="." unique_id=923622068]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 16.0
+offset_top = 15.0
 offset_right = 87.0
-offset_bottom = 30.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 0
 theme_override_fonts/font = ExtResource("1_iidjs")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 10
 text = "Spread Gun"
+uppercase = true
+
+[node name="LABEL_DESCRIPTION" type="Label" parent="." unique_id=2030621793]
+custom_maximum_size = Vector2(85, 41)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 25.0
+offset_right = 87.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("1_iidjs")
+theme_override_font_sizes/font_size = 8
+text = "Lorem Ipsum dolor sit amet."
+autowrap_mode = 3
 
 [node name="LABEL_COST" type="Label" parent="." unique_id=363223806]
 custom_maximum_size = Vector2(85, 41)
 layout_mode = 0
 offset_left = 4.0
-offset_top = 30.0
+offset_top = 38.0
 offset_right = 87.0
-offset_bottom = 70.0
+offset_bottom = 72.0
 theme_override_constants/line_spacing = 0
 theme_override_fonts/font = ExtResource("1_iidjs")
 theme_override_font_sizes/font_size = 8
 text = "◊1500
-+ 100 iron
-+ 200 sulphur
-+ 1,500 Nonsense"
+100 iron
+200 sulphur"
 autowrap_mode = 3
 
 [node name="BTN_BUY" type="Button" parent="." unique_id=766716872]
@@ -349,7 +468,15 @@ hframes = 9
 vframes = 9
 frame = 30
 
+[node name="LOCK" type="Sprite2D" parent="BTN_UPGRADE_1" unique_id=1647636762]
+position = Vector2(36, 6)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 39
+
 [node name="ACTIVE" type="ColorRect" parent="BTN_UPGRADE_1" unique_id=2118130856]
+z_index = 1
 layout_mode = 0
 offset_top = 11.0
 offset_right = 41.0
@@ -384,7 +511,15 @@ hframes = 9
 vframes = 9
 frame = 30
 
+[node name="LOCK" type="Sprite2D" parent="BTN_UPGRADE_2" unique_id=1705679045]
+position = Vector2(38, 6)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 39
+
 [node name="ACTIVE" type="ColorRect" parent="BTN_UPGRADE_2" unique_id=387568092]
+z_index = 1
 layout_mode = 0
 offset_top = 11.0
 offset_right = 43.0
@@ -419,7 +554,15 @@ hframes = 9
 vframes = 9
 frame = 30
 
+[node name="LOCK" type="Sprite2D" parent="BTN_UPGRADE_3" unique_id=1186679217]
+position = Vector2(36, 6)
+texture = ExtResource("3_ig3kt")
+hframes = 9
+vframes = 9
+frame = 39
+
 [node name="ACTIVE" type="ColorRect" parent="BTN_UPGRADE_3" unique_id=1751102411]
+z_index = 1
 layout_mode = 0
 offset_top = 11.0
 offset_right = 41.0

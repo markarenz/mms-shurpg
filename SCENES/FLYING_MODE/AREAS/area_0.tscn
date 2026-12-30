@@ -99,4 +99,4 @@ npc_id = "garage1"
 color_fill = Color(0.19085929, 0.609557, 0.5856526, 1)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1258704555]
-color = Color(0.4, 0.4, 0.4, 1)
+color = Color(0.2, 0.2, 0.2, 1)

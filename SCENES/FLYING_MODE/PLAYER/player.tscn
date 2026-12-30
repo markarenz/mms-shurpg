@@ -48,7 +48,7 @@ range_z_max = 2
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 1)
 texture = ExtResource("2_xyp8d")
-texture_scale = 5.0
+texture_scale = 0.33
 
 [node name="Hurt" parent="." unique_id=894472403 instance=ExtResource("2_clw41")]
 collision_layer = 2

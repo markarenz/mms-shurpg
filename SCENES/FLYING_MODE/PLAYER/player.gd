@@ -3,6 +3,9 @@
 class_name Player
 extends CharacterBody2D
 
+const LIGHT_TEX_1 = preload("res://SCENES/FLYING_MODE/PLAYER/light_64_beam-2.png")
+const LIGHT_TEX_2 = preload("res://SCENES/FLYING_MODE/PLAYER/light_64.png")
+
 var splash_death_scene = preload("res://SCENES/FX/SPLASH_DEATH/splash_death.tscn")
 var splash_scene = preload("res://SCENES/FX/SPLASH/splash.tscn")
 var bullet_scene = preload("res://SCENES/FLYING_MODE/BULLET/bullet.tscn")
@@ -25,7 +28,7 @@ func _ready() -> void:
 	z_index = GameUtils.Z_INDEX.PLAYER
 	Globals.init_player()
 	Globals.player_death.connect(_on_player_death)
-	Globals.ship_light_changed.connect(_on_player_light_change)
+	Globals.ship_upgraded_updated.connect(_on_ship_upgraded_updated)
 	playerGroup.scale.x = Globals.stats.player.facing
 	_on_player_light_change()
 
@@ -108,7 +111,14 @@ func _on_player_death():
 	modulate.a = 0
 
 func _on_player_light_change():
-	var light_level = Globals.stats.ship.light_level
+	var light_level = Globals.get_light_level()
 	var light = $PointLight2D
 	if (light):
-		light.texture_scale = light_level * 1.5
+		if (light_level > 2):
+			light.texture = LIGHT_TEX_2
+		else:
+			light.texture = LIGHT_TEX_1
+		light.texture_scale = light_level * 2
+
+func _on_ship_upgraded_updated() -> void:
+	_on_player_light_change()

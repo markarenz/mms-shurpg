@@ -1,160 +1,5 @@
 extends Control
 
-const upgrades_content = {
-	weapon = {
-		'1' = {
-			id = 'weapon__spread',
-			label = 'Spread Gun',
-			anim = 'weapon__spread',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 15000
-				},
-				{
-					type = GameUtils.COST_TYPES.IRON,
-					amount = 200
-				},
-			]
-		},
-		'2' = {
-			id = 'weapon__fat_laser',
-			label = 'Fat Laser',
-			anim = 'weapon__fat_laser',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 132000
-				},
-				{
-					type = GameUtils.COST_TYPES.IRON,
-					amount = 3000
-				},
-			]
-		},
-		'3' = {
-			id = 'weapon__nuke',
-			label = 'Nuke',
-			anim = 'weapon__nuke',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 99900000
-				},
-				{
-					type = GameUtils.COST_TYPES.PLUTONIUM,
-					amount = 39000
-				},
-			]
-		},
-	},
-	defense = {
-		'1' = {
-			id = 'defense__health_1',
-			label = 'Extra Health',
-			anim = 'defense__health_1',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 20000
-				},
-			]
-		},
-		'2' = {
-			id = 'defense__health_2',
-			label = 'Even More Health',
-			anim = 'defense__health_2',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 200000
-				},
-			]
-		},
-		'3' = {
-			id = 'defense__health_3',
-			label = 'Ironsides',
-			anim = 'defense__health_3',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 20000000
-				},
-			]
-		},
-	},
-	comms = {
-		'1' = {
-			id = 'comms__access_c',
-			label = 'Access Jammer',
-			anim = 'comms__access_c',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 20000
-				},
-			]
-		},
-		'2' = {
-			id = 'comms__access_b',
-			label = 'Signal Forger',
-			anim = 'comms__access_b',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 200000
-				},
-			]
-		},
-		'3' = {
-			id = 'comms__access_a',
-			label = 'Access Decryptor',
-			anim = 'comms__access_a',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 20000000
-				},
-			]
-		},
-	},
-	utility = {
-		'1' = {
-			id = 'utility__light_1',
-			label = 'Light',
-			anim = 'utility__light_1',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 20000
-				},
-			]
-		},
-		'2' = {
-			id = 'utility__tractor',
-			label = 'Tractor',
-			anim = 'utility__tractor',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 20000000
-				},
-			]
-		},
-		'3' = {
-			id = 'utility__light_2',
-			label = 'Sun Gun',
-			anim = 'utility__light_2',
-			cost = [
-				{
-					type = GameUtils.COST_TYPES.CASH,
-					amount = 200000
-				},
-			]
-		},
-	}
-}
-
 const DOT_FRAMES = {
 	"ON" = 31,
 	"OFF" = 30
@@ -185,18 +30,29 @@ func set_up_header_btns():
 
 func set_header_dots():
 	for i in range(3):
-		var id = upgrades_content[upgrade_type][str(i + 1)].id
+		var upgrade_details = GameUtils.UPGRADES_CONTENT[upgrade_type][str(i + 1)]
 		var dot = get_node_or_null("BTN_UPGRADE_" + str(i + 1) + "/DOT")
-		if (Globals.check_ship_upgrade(id)):
+		var lock = get_node_or_null("BTN_UPGRADE_" + str(i + 1) + "/LOCK")
+		if (Globals.check_ship_upgrade(upgrade_details.id)):
 			dot.frame=DOT_FRAMES.ON
 		else:
 			dot.frame=DOT_FRAMES.OFF
+		var locked = false
+		for required_id in upgrade_details.required:
+			if !Globals.check_ship_upgrade(required_id):
+				locked = true
+		lock.visible = locked
 
 func check_if_can_buy():
 	var upgrade_details = get_upgrade_details()
 	var can_buy = true
 	if Globals.check_ship_upgrade(upgrade_details.id):
 		can_buy = false
+
+	for required_id in upgrade_details.required:
+		if !Globals.check_ship_upgrade(required_id):
+			can_buy = false
+
 	for cost_item in upgrade_details.cost:
 		if (!Globals.check_inventory_qty(cost_item.type, cost_item.amount)):
 			can_buy = false
@@ -227,8 +83,13 @@ func _on_btn_upgrade_pressed(idx: int):
 func set_content():
 	var upgrade_details = get_upgrade_details()
 	$LABEL_UPGRADE.text = upgrade_details.label
+	$LABEL_DESCRIPTION.text = upgrade_details.description
 	# TODO: ANIM
-	
+	if (upgrade_type == 'weapon'):
+		var anim_name = upgrade_type + '_' + str(active_panel)
+		$IMG.play(anim_name)
+	else:
+		$IMG.play('UNKNOWN')
 	var cost_str = ''
 	for cost_item in upgrade_details.cost:
 		if (cost_item.type == GameUtils.COST_TYPES.CASH):
@@ -239,6 +100,4 @@ func set_content():
 	set_header_dots()
 
 func get_upgrade_details():
-	return upgrades_content[upgrade_type][str(active_panel)]
-	
-	
+	return GameUtils.UPGRADES_CONTENT[upgrade_type][str(active_panel)]

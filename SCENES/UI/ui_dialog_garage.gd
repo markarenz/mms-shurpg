@@ -52,8 +52,6 @@ func play_intro_ship_anim():
 	$FEATURES/FEATURE_COMMS.modulate = Color.TRANSPARENT
 	$FEATURES/FEATURE_UTILITY.visible = true
 	$FEATURES/FEATURE_UTILITY.modulate = Color.TRANSPARENT
-
-	print('playing backwards close for weapons - visible: ', $FEATURES/FEATURE_WEAPONS.visible, ' mod: ', $FEATURES/FEATURE_WEAPONS.modulate)
 	$FEATURES/FEATURE_WEAPONS/AnimationPlayer.play_backwards('close')
 
 func change_ship_state(dir: int) -> void:
@@ -68,7 +66,6 @@ func change_ship_state(dir: int) -> void:
 		ship_state = 1
 	var anim_to_play = 'ship_' + str(old_ship_state) + '_to_' + str(ship_state)
 	ship_rot.play(anim_to_play)
-	print('> old: ', old_ship_state, ' new: ', ship_state)
 	if (ship_state == 1):
 		if (dir > 0):
 			$FEATURES/FEATURE_WEAPONS/AnimationPlayer.play_backwards('close')

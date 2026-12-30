@@ -55,3 +55,183 @@ static func format_with_commas(number: int) -> String:
 	if parts.size() > 1:
 		result += "." + parts[1]
 	return result
+
+
+const UPGRADES_CONTENT = {
+	weapon = {
+		'1' = {
+			id = 'weapon__spread',
+			required = [],
+			label = 'Spread Gun',
+			description = 'Aiming is overrated.',
+			anim = 'weapon__spread',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 15000
+				},
+				{
+					type = GameUtils.COST_TYPES.IRON,
+					amount = 200
+				},
+			]
+		},
+		'2' = {
+			id = 'weapon__fat_laser',
+			required = ['weapon__spread'],
+			label = 'Fat Laser',
+			description = 'Large and in charge.',
+			anim = 'weapon__fat_laser',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 132000
+				},
+				{
+					type = GameUtils.COST_TYPES.IRON,
+					amount = 3000
+				},
+			]
+		},
+		'3' = {
+			id = 'weapon__nuke',
+			required = ['weapon__spread', 'weapon__fat_laser'],
+			label = 'Nuke',
+			description = 'Makes stuff go boom.',
+			anim = 'weapon__nuke',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 99900000
+				},
+				{
+					type = GameUtils.COST_TYPES.PLUTONIUM,
+					amount = 39000
+				},
+			]
+		},
+	},
+	defense = {
+		'1' = {
+			id = 'defense__health_1',
+			required = [],
+			label = 'Extra Health',
+			description = 'Lorem ipsum dolor sit amet.',
+			anim = 'defense__health_1',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 20000
+				},
+			]
+		},
+		'2' = {
+			id = 'defense__health_2',
+			required = ['defense__health_1'],
+			label = 'Even More Health',
+			description = 'Lorem ipsum dolor sit amet.',
+			anim = 'defense__health_2',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 200000
+				},
+			]
+		},
+		'3' = {
+			id = 'defense__health_3',
+			required = ['defense__health_1', 'defense__health_2'],
+			label = 'Ironsides',
+			description = 'Lorem ipsum dolor sit amet.',
+			anim = 'defense__health_3',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 20000000
+				},
+			]
+		},
+	},
+	comms = {
+		'1' = {
+			id = 'comms__access_c',
+			required = [],
+			label = 'Access Jammer',
+			description = 'Lorem ipsum dolor sit amet.',
+			anim = 'comms__access_c',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 20000
+				},
+			]
+		},
+		'2' = {
+			id = 'comms__access_b',
+			required = ['comms__access_c'],
+			label = 'Signal Forger',
+			description = 'Lorem ipsum dolor sit amet.',
+			anim = 'comms__access_b',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 200000
+				},
+			]
+		},
+		'3' = {
+			id = 'comms__access_a',
+			required = ['comms__access_c', 'comms__access_b'],
+			label = 'Access Decryptor',
+			description = 'Lorem ipsum dolor sit amet.',
+			anim = 'comms__access_a',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 20000000
+				},
+			]
+		},
+	},
+	utility = {
+		'1' = {
+			id = 'utility__light_1',
+			required = [],
+			label = 'Light',
+			description = 'Cast a wider beam.',
+			anim = 'utility__light_1',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 2000
+				},
+			]
+		},
+		'2' = {
+			id = 'utility__tractor',
+			required = ['utility__light_1'],
+			label = 'Tractor',
+			description = 'Become more attractive.',
+			anim = 'utility__tractor',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 20000000
+				},
+			]
+		},
+		'3' = {
+			id = 'utility__light_2',
+			required = ['utility__light_1', 'utility__tractor'],
+			label = 'Sun Gun',
+			description = 'Light up the night all around.',
+			anim = 'utility__light_2',
+			cost = [
+				{
+					type = GameUtils.COST_TYPES.CASH,
+					amount = 2000
+				},
+			]
+		},
+	}
+}
