@@ -34,9 +34,9 @@ func set_header_dots():
 		var dot = get_node_or_null("BTN_UPGRADE_" + str(i + 1) + "/DOT")
 		var lock = get_node_or_null("BTN_UPGRADE_" + str(i + 1) + "/LOCK")
 		if (Globals.check_ship_upgrade(upgrade_details.id)):
-			dot.frame=DOT_FRAMES.ON
+			dot.frame = DOT_FRAMES.ON
 		else:
-			dot.frame=DOT_FRAMES.OFF
+			dot.frame = DOT_FRAMES.OFF
 		var locked = false
 		for required_id in upgrade_details.required:
 			if !Globals.check_ship_upgrade(required_id):
@@ -67,7 +67,7 @@ func purchase():
 	check_if_can_buy()
 
 func _on_btn_upgrade_pressed(idx: int):
-	if (active_panel == idx ):
+	if (active_panel == idx):
 		return
 	var old_active_panel = active_panel
 	active_panel = idx
@@ -84,12 +84,8 @@ func set_content():
 	var upgrade_details = get_upgrade_details()
 	$LABEL_UPGRADE.text = upgrade_details.label
 	$LABEL_DESCRIPTION.text = upgrade_details.description
-	# TODO: ANIM
-	if (upgrade_type == 'weapon'):
-		var anim_name = upgrade_type + '_' + str(active_panel)
-		$IMG.play(anim_name)
-	else:
-		$IMG.play('UNKNOWN')
+	var anim_name = upgrade_type + '_' + str(active_panel)
+	$IMG.play(anim_name)
 	var cost_str = ''
 	for cost_item in upgrade_details.cost:
 		if (cost_item.type == GameUtils.COST_TYPES.CASH):
